@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Benchmark an already-running TabbyAPI DeepSeek V4 Flash EXL3 server."""
+"""Benchmark an already-running TabbyAPI EXL3 server.
+
+The defaults target DeepSeek V4 Flash; --template-kwargs sets the chat
+template switches for other models, such as Hy4-flash's reasoning_effort.
+"""
 
 from __future__ import annotations
 
@@ -16,7 +20,7 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
-from rtxpro6000_coding_bench import (  # noqa: E402
+from rtxpro6000_coding_bench import (
     BENCHMARKS,
     load_prompt,
     normalize_score,
@@ -70,7 +74,7 @@ def template_kwargs(mode: str) -> dict[str, Any]:
 def stream_once(
     endpoint: str,
     model: str,
-    mode: str,
+    kwargs: dict[str, Any],
     max_tokens: int,
 ) -> dict[str, Any]:
     body = {
@@ -80,7 +84,7 @@ def stream_once(
         "temperature": 0,
         "stream": True,
         "stream_options": {"include_usage": True},
-        "chat_template_kwargs": template_kwargs(mode),
+        "chat_template_kwargs": kwargs,
     }
     request = urllib.request.Request(
         endpoint,
@@ -137,20 +141,20 @@ def stream_once(
 def throughput(
     endpoint: str,
     model: str,
-    mode: str,
+    kwargs: dict[str, Any],
     warmups: int,
     runs: int,
     max_tokens: int,
 ) -> dict[str, Any]:
     warmup_results = []
     for index in range(warmups):
-        result = stream_once(endpoint, model, mode, max_tokens)
+        result = stream_once(endpoint, model, kwargs, max_tokens)
         warmup_results.append(result)
         print(f"warmup {index + 1}/{warmups}: {result}", flush=True)
 
     timed_results = []
     for index in range(runs):
-        result = stream_once(endpoint, model, mode, max_tokens)
+        result = stream_once(endpoint, model, kwargs, max_tokens)
         timed_results.append(result)
         print(f"run {index + 1}/{runs}: {result}", flush=True)
 
@@ -171,7 +175,7 @@ def throughput(
 def coding(
     endpoint: str,
     model: str,
-    mode: str,
+    kwargs: dict[str, Any],
     max_tokens: int,
     artifacts_dir: Path,
 ) -> dict[str, Any]:
@@ -189,7 +193,7 @@ def coding(
                 "temperature": 0,
                 "stream": False,
                 "stream_options": {"include_usage": True},
-                "chat_template_kwargs": template_kwargs(mode),
+                "chat_template_kwargs": kwargs,
             },
         )
         elapsed_s = time.perf_counter() - started_at
@@ -242,20 +246,30 @@ def main() -> int:
         action="store_true",
         help="Run only the throughput portion of the benchmark.",
     )
+    parser.add_argument(
+        "--template-kwargs",
+        help="JSON chat_template_kwargs that replace the --mode defaults.",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
+    kwargs = (
+        json.loads(args.template_kwargs)
+        if args.template_kwargs
+        else template_kwargs(args.mode)
+    )
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     endpoint = f"{args.base_url.rstrip('/')}/chat/completions"
     result = {
         "model": args.model,
         "mode": args.mode,
+        "template_kwargs": kwargs,
         "base_url": args.base_url,
         "vram_before_mb": vram_used_mb(),
         "throughput": throughput(
             endpoint,
             args.model,
-            args.mode,
+            kwargs,
             args.warmups,
             args.runs,
             args.throughput_tokens,
@@ -266,7 +280,7 @@ def main() -> int:
         result["coding"] = coding(
             endpoint,
             args.model,
-            args.mode,
+            kwargs,
             args.coding_tokens,
             args.output_dir / "coding",
         )

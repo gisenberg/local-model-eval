@@ -1,0 +1,50 @@
+{
+  "id": "cmpl-287ce650ecfe4bf7aa67f8ae50767134",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "eos_reason": "stop_token",
+      "stop_str": "<\uff5chy_end:opensource\uff5c>",
+      "message": {
+        "role": "assistant",
+        "content": "Below is a complete implementation of `AStarGrid` plus 6 pytest tests.\n\n```python\nfrom __future__ import annotations\n\nimport heapq\nfrom typing import Dict, List, Optional, Tuple\n\nCoord = Tuple[int, int]\n\n\nclass AStarGrid:\n    \"\"\"\n    A* pathfinding on a weighted 2D grid.\n\n    Grid values represent movement cost to enter a cell:\n    - 0 means impassable wall\n    - positive integers are valid movement costs\n\n    Movement is 4-directional only: up, down, left, right.\n    \"\"\"\n\n    def __init__(self, grid: List[List[int]]) -> None:\n        \"\"\"\n        Initialize the grid.\n\n        Args:\n            grid: 2D list of integers where 0 is impassable and positive\n                  integers represent movement cost to enter that cell.\n\n        Raises:\n            ValueError: If the grid is empty or rows have inconsistent lengths.\n        \"\"\"\n        if not grid or not grid[0]:\n            raise ValueError(\"grid must be non-empty\")\n\n        row_len = len(grid[0])\n        if any(len(row) != row_len for row in grid):\n            raise ValueError(\"grid rows must all have the same length\")\n\n        self.grid = grid\n        self.rows = len(grid)\n        self.cols = row_len\n\n    def _in_bounds(self, coord: Coord) -> bool:\n        \"\"\"\n        Return True if a coordinate is within grid bounds.\n        \"\"\"\n        row, col = coord\n        return 0 <= row < self.rows and 0 <= col < self.cols\n\n    def _is_walkable(self, coord: Coord) -> bool:\n        \"\"\"\n        Return True if a coordinate is in bounds and not a wall.\n        \"\"\"\n        row, col = coord\n        return self._in_bounds(coord) and self.grid[row][col] > 0\n\n    def _manhattan(self, a: Coord, b: Coord) -> int:\n        \"\"\"\n        Return Manhattan distance between two coordinates.\n        \"\"\"\n        return abs(a[0] - b[0]) + abs(a[1] - b[1])\n\n    def _neighbors(self, coord: Coord) -> List[Coord]:\n        \"\"\"\n        Return valid 4-directional neighboring coordinates.\n        \"\"\"\n        row, col = coord\n        candidates: List[Coord] = [\n            (row - 1, col),\n            (row + 1, col),\n            (row, col - 1),\n            (row, col + 1),\n        ]\n        return [c for c in candidates if self._is_walkable(c)]\n\n    def _path_cost(self, path: List[Coord]) -> int:\n        \"\"\"\n        Return total movement cost of a path.\n\n        The starting cell's cost is not counted because cost is defined as\n        the cost to enter a cell.\n        \"\"\"\n        if not path:\n            return 0\n        return sum(self.grid[row][col] for row, col in path[1:])\n\n    def find_path(self, start: Coord, end: Coord) -> Optional[List[Coord]]:\n        \"\"\"\n        Find the minimum-cost path from start to end using A*.\n\n        Args:\n            start: Starting coordinate as (row, col).\n            end: Target coordinate as (row, col).\n\n        Returns:\n            List of coordinates from start to end inclusive, or None if no\n            path exists.\n\n        Raises:\n            ValueError: If start or end is out of bounds.\n        \"\"\"\n        if not self._in_bounds(start):\n            raise ValueError(f\"start coordinate {start} is out of bounds\")\n        if not self._in_bounds(end):\n            raise ValueError(f\"end coordinate {end} is out of bounds\")\n\n        if not self._is_walkable(start) or not self._is_walkable(end):\n            return None\n\n        if start == end:\n            return [start]\n\n        # g_score[coord] = best known cost from start to coord\n        g_score: Dict[Coord, int] = {start: 0}\n\n        # came_from[coord] = predecessor on best known path to coord\n        came_from: Dict[Coord, Coord] = {}\n\n        # Heap entries: (f_score, tie_breaker, coord)\n        # tie_breaker avoids comparing Coord objects when f_scores tie.\n        open_heap: List[Tuple[int, int, Coord]] = []\n        counter = 0\n\n        h_start = self._manhattan(start, end)\n        heapq.heappush(open_heap, (h_start, counter, start))\n        counter += 1\n\n        closed: set[Coord] = set()\n\n        while open_heap:\n            _, _, current = heapq.heappop(open_heap)\n\n            if current in closed:\n                continue\n\n            if current == end:\n                path: List[Coord] = [current]\n                while path[-1] != start:\n                    path.append(came_from[path[-1]])\n                path.reverse()\n                return path\n\n            closed.add(current)\n\n            for neighbor in self._neighbors(current):\n                if neighbor in closed:\n                    continue\n\n                row, col = neighbor\n                move_cost = self.grid[row][col]\n                tentative_g = g_score[current] + move_cost\n\n                if tentative_g < g_score.get(neighbor, float(\"inf\")):\n                    came_from[neighbor] = current\n                    g_score[neighbor] = tentative_g\n\n                    f_score = tentative_g + self._manhattan(neighbor, end)\n                    heapq.heappush(open_heap, (f_score, counter, neighbor))\n                    counter += 1\n\n        return None\n```\n\n### pytest tests\n\n```python\nimport pytest\n\nfrom astar_grid import AStarGrid\n\n\ndef path_cost(grid, path):\n    \"\"\"Helper: compute total cost of a path, excluding start cell cost.\"\"\"\n    return sum(grid[r][c] for r, c in path[1:])\n\n\ndef is_valid_path(grid, path, start, end):\n    \"\"\"Helper: verify path starts/ends correctly and uses adjacent walkable cells.\"\"\"\n    if path is None:\n        return False\n    if path[0] != start or path[-1] != end:\n        return False\n\n    rows, cols = len(grid), len(grid[0])\n    for r, c in path:\n        if not (0 <= r < rows and 0 <= c < cols):\n            return False\n        if grid[r][c] == 0:\n            return False\n\n    for (r1, c1), (r2, c2) in zip(path, path[1:]):\n        if abs(r1 - r2) + abs(c1 - c2) != 1:\n            return False\n\n    return True\n\n\ndef test_simple_path_uniform_grid():\n    grid = [\n        [1, 1, 1],\n        [1, 1, 1],\n        [1, 1, 1],\n    ]\n    astar = AStarGrid(grid)\n\n    path = astar.find_path((0, 0), (2, 2))\n\n    assert is_valid_path(grid, path, (0, 0), (2, 2))\n    assert path_cost(grid, path) == 4\n\n\ndef test_path_around_obstacles():\n    grid = [\n        [1, 1, 1, 1],\n        [1, 0, 0, 1],\n        [1, 1, 1, 1],\n    ]\n    astar = AStarGrid(grid)\n\n    path = astar.find_path((0, 0), (2, 3))\n\n    assert is_valid_path(grid, path, (0, 0), (2, 3))\n    assert path_cost(grid, path) == 6\n\n\ndef test_weighted_grid_prefers_lower_cost_cells():\n    grid = [\n        [1, 9, 1, 1, 1],\n        [1, 9, 1, 9, 1],\n        [1, 1, 1, 9, 1],\n    ]\n    astar = AStarGrid(grid)\n\n    path = astar.find_path((0, 0), (2, 4))\n\n    assert is_valid_path(grid, path, (0, 0), (2, 4))\n    assert path_cost(grid, path) == 6\n\n\ndef test_no_path_exists_fully_blocked():\n    grid = [\n        [1, 0, 1],\n        [1, 0, 1],\n        [1, 0, 1],\n    ]\n    astar = AStarGrid(grid)\n\n    path = astar.find_path((0, 0), (2, 2))\n\n    assert path is None\n\n\ndef test_start_equals_end():\n    grid = [\n        [1, 1],\n        [1, 1],\n    ]\n    astar = AStarGrid(grid)\n\n    path = astar.find_path((1, 1), (1, 1))\n\n    assert path == [(1, 1)]\n    assert path_cost(grid, path) == 0\n\n\ndef test_invalid_coordinates():\n    grid = [\n        [1, 1],\n        [1, 1],\n    ]\n    astar = AStarGrid(grid)\n\n    with pytest.raises(ValueError):\n        astar.find_path((-1, 0), (1, 1))\n\n    with pytest.raises(ValueError):\n        astar.find_path((0, 0), (2, 2))\n\n\ndef test_start_or_end_is_wall():\n    grid = [\n        [0, 1],\n        [1, 1],\n    ]\n    astar = AStarGrid(grid)\n\n    assert astar.find_path((0, 0), (1, 1)) is None\n    assert astar.find_path((1, 1), (0, 0)) is None\n```\n\nIf you save the implementation as `astar_grid.py`, these tests can be run with:\n\n```bash\npytest\n```",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "tool_call_id": null
+      },
+      "logprobs": null
+    }
+  ],
+  "created": 1796090116,
+  "model": "hy4-flash-exl3-sc4.00-f4b66a88",
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 296,
+    "prompt_tokens_details": {
+      "cached_tokens": 17
+    },
+    "prompt_time": 0.14,
+    "prompt_tokens_per_sec": 1992.86,
+    "completion_tokens": 2179,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "completion_time": 35.97,
+    "completion_tokens_per_sec": 60.59,
+    "total_tokens": 2475,
+    "total_time": 36.11
+  },
+  "timings": {
+    "cache_n": 17,
+    "prompt_n": 279,
+    "prompt_ms": 140.0,
+    "prompt_per_token_ms": 0.5017921146953405,
+    "prompt_per_second": 1992.857142857143,
+    "predicted_n": 2179,
+    "predicted_ms": 35970.0,
+    "predicted_per_token_ms": 16.50757228086278,
+    "predicted_per_second": 60.578259660828465
+  }
+}

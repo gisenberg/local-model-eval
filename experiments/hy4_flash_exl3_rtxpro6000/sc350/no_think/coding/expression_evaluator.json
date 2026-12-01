@@ -1,0 +1,50 @@
+{
+  "id": "cmpl-5bfd45d473be42dc90a82757ed20b7af",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "eos_reason": "stop_token",
+      "stop_str": "<\uff5chy_end:opensource\uff5c>",
+      "message": {
+        "role": "assistant",
+        "content": "Below is a complete recursive-descent expression evaluator plus pytest tests.\n\n```python\nfrom __future__ import annotations\n\nfrom typing import Optional\n\n\nclass ExpressionEvaluator:\n    \"\"\"\n    Evaluates arithmetic expressions using a recursive descent parser.\n\n    Supported:\n    - Binary operators: +, -, *, /\n    - Parentheses: (, )\n    - Unary minus: -3, -(2 + 1)\n    - Floating point numbers: 3.14, .5, 1., 1e-3\n\n    Grammar:\n        expression   := term (('+' | '-') term)*\n        term         := factor (('*' | '/') factor)*\n        factor       := ('+' | '-') factor | primary\n        primary      := NUMBER | '(' expression ')'\n    \"\"\"\n\n    def evaluate(self, expr: str) -> float:\n        \"\"\"\n        Evaluate a mathematical expression string and return its float value.\n\n        Args:\n            expr: The expression to evaluate.\n\n        Returns:\n            The evaluated result as a float.\n\n        Raises:\n            ValueError: If the expression is empty, contains invalid tokens,\n                has mismatched parentheses, or attempts division by zero.\n        \"\"\"\n        if expr is None or expr.strip() == \"\":\n            raise ValueError(\"Empty expression\")\n\n        self._text: str = expr\n        self._pos: int = 0\n\n        result: float = self._expression()\n\n        self._skip_whitespace()\n        if self._pos != len(self._text):\n            char: str = self._text[self._pos]\n            raise ValueError(f\"Invalid token '{char}' at position {self._pos}\")\n\n        return result\n\n    def _expression(self) -> float:\n        \"\"\"\n        Parse addition and subtraction.\n\n        expression := term (('+' | '-') term)*\n        \"\"\"\n        value: float = self._term()\n\n        while True:\n            self._skip_whitespace()\n            char: Optional[str] = self._peek()\n\n            if char == \"+\":\n                self._advance()\n                right: float = self._term()\n                value += right\n            elif char == \"-\":\n                self._advance()\n                right = self._term()\n                value -= right\n            else:\n                break\n\n        return value\n\n    def _term(self) -> float:\n        \"\"\"\n        Parse multiplication and division.\n\n        term := factor (('*' | '/') factor)*\n        \"\"\"\n        value: float = self._factor()\n\n        while True:\n            self._skip_whitespace()\n            char: Optional[str] = self._peek()\n\n            if char == \"*\":\n                self._advance()\n                right: float = self._factor()\n                value *= right\n            elif char == \"/\":\n                self._advance()\n                right = self._factor()\n                if right == 0:\n                    raise ValueError(\"Division by zero\")\n                value /= right\n            else:\n                break\n\n        return value\n\n    def _factor(self) -> float:\n        \"\"\"\n        Parse unary plus/minus and primary values.\n\n        factor := ('+' | '-') factor | primary\n        \"\"\"\n        self._skip_whitespace()\n        char: Optional[str] = self._peek()\n\n        if char == \"+\":\n            self._advance()\n            return self._factor()\n\n        if char == \"-\":\n            self._advance()\n            return -self._factor()\n\n        return self._primary()\n\n    def _primary(self) -> float:\n        \"\"\"\n        Parse numbers and parenthesized expressions.\n\n        primary := NUMBER | '(' expression ')'\n        \"\"\"\n        self._skip_whitespace()\n        char: Optional[str] = self._peek()\n\n        if char is None:\n            raise ValueError(\"Unexpected end of expression\")\n\n        if char == \"(\":\n            self._advance()\n            value: float = self._expression()\n\n            self._skip_whitespace()\n            if self._peek() != \")\":\n                raise ValueError(\"Mismatched parentheses: missing ')'\")\n\n            self._advance()\n            return value\n\n        if char.isdigit() or char == \".\":\n            return self._number()\n\n        raise ValueError(f\"Invalid token '{char}' at position {self._pos}\")\n\n    def _number(self) -> float:\n        \"\"\"\n        Parse a floating point number from the current position.\n\n        Supports forms like: 123, 3.14, .5, 1., 1e-3, 2E+4.\n        \"\"\"\n        start: int = self._pos\n        seen_digit: bool = False\n        seen_dot: bool = False\n        seen_exp: bool = False\n\n        while self._pos < len(self._text):\n            char: str = self._text[self._pos]\n\n            if char.isdigit():\n                seen_digit = True\n                self._advance()\n            elif char == \".\" and not seen_dot and not seen_exp:\n                seen_dot = True\n                self._advance()\n            elif char in \"eE\" and seen_digit and not seen_exp:\n                seen_exp = True\n                self._advance()\n\n                if self._peek() in (\"+\", \"-\"):\n                    self._advance()\n\n                if self._peek() is None or not self._peek().isdigit():\n                    raise ValueError(\"Invalid number format\")\n            else:\n                break\n\n        token: str = self._text[start:self._pos]\n\n        if not seen_digit:\n            raise ValueError(f\"Invalid number '{token}' at position {start}\")\n\n        try:\n            return float(token)\n        except ValueError:\n            raise ValueError(f\"Invalid number '{token}' at position {start}\") from None\n\n    def _peek(self) -> Optional[str]:\n        \"\"\"\n        Return the current character without advancing, or None at end.\n        \"\"\"\n        if self._pos >= len(self._text):\n            return None\n        return self._text[self._pos]\n\n    def _advance(self) -> None:\n        \"\"\"\n        Advance the current position by one character.\n        \"\"\"\n        self._pos += 1\n\n    def _skip_whitespace(self) -> None:\n        \"\"\"\n        Skip whitespace characters from the current position.\n        \"\"\"\n        while self._pos < len(self._text) and self._text[self._pos].isspace():\n            self._advance()\n```\n\n### `test_expression_evaluator.py`\n\n```python\nimport pytest\n\nfrom expression_evaluator import ExpressionEvaluator\n\n\n@pytest.fixture\ndef evaluator() -> ExpressionEvaluator:\n    return ExpressionEvaluator()\n\n\ndef test_basic_arithmetic(evaluator: ExpressionEvaluator) -> None:\n    assert evaluator.evaluate(\"2 + 3\") == 5\n    assert evaluator.evaluate(\"10 - 4\") == 6\n    assert evaluator.evaluate(\"6 * 7\") == 42\n    assert evaluator.evaluate(\"8 / 2\") == 4\n    assert evaluator.evaluate(\"3.5 + 1.25\") == 4.75\n\n\ndef test_operator_precedence(evaluator: ExpressionEvaluator) -> None:\n    assert evaluator.evaluate(\"2 + 3 * 4\") == 14\n    assert evaluator.evaluate(\"10 - 6 / 2\") == 7\n    assert evaluator.evaluate(\"2 * 3 + 4 * 5\") == 26\n\n\ndef test_parentheses(evaluator: ExpressionEvaluator) -> None:\n    assert evaluator.evaluate(\"(2 + 3) * 4\") == 20\n    assert evaluator.evaluate(\"10 - (6 / 2)\") == 7\n    assert evaluator.evaluate(\"((1 + 2) * (3 + 4))\") == 21\n\n\ndef test_unary_minus(evaluator: ExpressionEvaluator) -> None:\n    assert evaluator.evaluate(\"-3\") == -3\n    assert evaluator.evaluate(\"-(2 + 1)\") == -3\n    assert evaluator.evaluate(\"5 * -2\") == -10\n    assert evaluator.evaluate(\"--4\") == 4\n\n\ndef test_error_cases(evaluator: ExpressionEvaluator) -> None:\n    with pytest.raises(ValueError, match=\"Empty expression\"):\n        evaluator.evaluate(\"   \")\n\n    with pytest.raises(ValueError, match=\"Division by zero\"):\n        evaluator.evaluate(\"5 / 0\")\n\n    with pytest.raises(ValueError, match=\"Invalid token\"):\n        evaluator.evaluate(\"2 + @\")\n\n    with pytest.raises(ValueError, match=\"Mismatched parentheses\"):\n        evaluator.evaluate(\"(2 + 3\")\n\n    with pytest.raises(ValueError, match=\"Mismatched parentheses\"):\n        evaluator.evaluate(\"2 + 3)\")\n```\n\nRun the tests with:\n\n```bash\npytest -q\n```",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "tool_call_id": null
+      },
+      "logprobs": null
+    }
+  ],
+  "created": 1796088470,
+  "model": "hy4-flash-exl3-sc3.50-9e0b1ad8",
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 191,
+    "prompt_tokens_details": {
+      "cached_tokens": 17
+    },
+    "prompt_time": 0.1,
+    "prompt_tokens_per_sec": 1740.0,
+    "completion_tokens": 1816,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "completion_time": 29.48,
+    "completion_tokens_per_sec": 61.61,
+    "total_tokens": 2007,
+    "total_time": 29.58
+  },
+  "timings": {
+    "cache_n": 17,
+    "prompt_n": 174,
+    "prompt_ms": 100.0,
+    "prompt_per_token_ms": 0.5747126436781609,
+    "prompt_per_second": 1740.0,
+    "predicted_n": 1816,
+    "predicted_ms": 29480.0,
+    "predicted_per_token_ms": 16.233480176211454,
+    "predicted_per_second": 61.601085481682496
+  }
+}

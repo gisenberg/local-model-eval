@@ -65,14 +65,45 @@ def build_prompt(lines: list[str], count: int, needle: str, depth: float, suffix
     return "".join(lines[:left]) + needle + "".join(lines[left:count]) + suffix
 
 
+_TOKENIZE_STYLE: dict[str, str] = {}
+
+
+def tokenize_style(base_url: str, model: str, timeout: int) -> str:
+    """Return "tokenize" for llama.cpp and vLLM, or "tabby" for TabbyAPI.
+
+    Probe with a tiny body: TabbyAPI resets the connection instead of
+    answering 404 when an unknown route receives a multi-megabyte body.
+    """
+    if base_url not in _TOKENIZE_STYLE:
+        try:
+            post_json(
+                f"{base_url}/tokenize",
+                {"content": "probe", "add_special": True, "model": model, "prompt": "probe"},
+                timeout,
+            )
+            _TOKENIZE_STYLE[base_url] = "tokenize"
+        except RuntimeError as error:
+            if not str(error).startswith("HTTP 404"):
+                raise
+            _TOKENIZE_STYLE[base_url] = "tabby"
+    return _TOKENIZE_STYLE[base_url]
+
+
 def token_count(base_url: str, model: str, content: str, timeout: int) -> int:
-    # llama.cpp reads "content"; vLLM reads "model" and "prompt". Both return
-    # the token list under "tokens" and ignore the other server's fields.
-    response = post_json(
-        f"{base_url}/tokenize",
-        {"content": content, "add_special": True, "model": model, "prompt": content},
-        timeout,
-    )
+    if tokenize_style(base_url, model, timeout) == "tabby":
+        response = post_json(
+            f"{base_url}/v1/token/encode",
+            {"text": content, "add_bos_token": True},
+            timeout,
+        )
+    else:
+        # llama.cpp reads "content"; vLLM reads "model" and "prompt". Both
+        # return the token list under "tokens" and ignore the other's fields.
+        response = post_json(
+            f"{base_url}/tokenize",
+            {"content": content, "add_special": True, "model": model, "prompt": content},
+            timeout,
+        )
     return len(response["tokens"])
 
 

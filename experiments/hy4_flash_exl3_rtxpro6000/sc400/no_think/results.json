@@ -1,0 +1,256 @@
+{
+  "model": "hy4-flash-exl3-sc4.00-f4b66a88",
+  "mode": "no-think",
+  "template_kwargs": {
+    "reasoning_effort": "no_think"
+  },
+  "base_url": "http://127.0.0.1:8097/v1",
+  "vram_before_mb": 93208,
+  "throughput": {
+    "prompt": "Write a Python function to compute the factorial of n recursively. Include type hints, a docstring, and one pytest test.",
+    "max_tokens": 512,
+    "warmups": [
+      {
+        "ttft_s": 0.1119,
+        "decode_s": 6.0901,
+        "decode_tps": 62.07,
+        "completion_tokens": 379,
+        "content_events": 378,
+        "elapsed_s": 6.2023,
+        "usage": {
+          "prompt_tokens": 49,
+          "prompt_tokens_details": {
+            "cached_tokens": 17
+          },
+          "prompt_time": 0.05,
+          "prompt_tokens_per_sec": 640.0,
+          "completion_tokens": 379,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 6.12,
+          "completion_tokens_per_sec": 61.92,
+          "total_tokens": 428,
+          "total_time": 6.17
+        }
+      }
+    ],
+    "runs": [
+      {
+        "ttft_s": 0.0442,
+        "decode_s": 6.0558,
+        "decode_tps": 62.42,
+        "completion_tokens": 379,
+        "content_events": 378,
+        "elapsed_s": 6.1002,
+        "usage": {
+          "prompt_tokens": 49,
+          "prompt_tokens_details": {
+            "cached_tokens": 48
+          },
+          "prompt_time": 0.0,
+          "prompt_tokens_per_sec": "Indeterminate",
+          "completion_tokens": 379,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 6.09,
+          "completion_tokens_per_sec": 62.25,
+          "total_tokens": 428,
+          "total_time": 6.09
+        }
+      },
+      {
+        "ttft_s": 0.0414,
+        "decode_s": 6.0638,
+        "decode_tps": 62.34,
+        "completion_tokens": 379,
+        "content_events": 378,
+        "elapsed_s": 6.1054,
+        "usage": {
+          "prompt_tokens": 49,
+          "prompt_tokens_details": {
+            "cached_tokens": 48
+          },
+          "prompt_time": 0.0,
+          "prompt_tokens_per_sec": "Indeterminate",
+          "completion_tokens": 379,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 6.1,
+          "completion_tokens_per_sec": 62.18,
+          "total_tokens": 428,
+          "total_time": 6.1
+        }
+      },
+      {
+        "ttft_s": 0.0465,
+        "decode_s": 6.0748,
+        "decode_tps": 62.22,
+        "completion_tokens": 379,
+        "content_events": 378,
+        "elapsed_s": 6.1215,
+        "usage": {
+          "prompt_tokens": 49,
+          "prompt_tokens_details": {
+            "cached_tokens": 48
+          },
+          "prompt_time": 0.0,
+          "prompt_tokens_per_sec": "Indeterminate",
+          "completion_tokens": 379,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 6.11,
+          "completion_tokens_per_sec": 62.05,
+          "total_tokens": 428,
+          "total_time": 6.11
+        }
+      },
+      {
+        "ttft_s": 0.0409,
+        "decode_s": 6.0782,
+        "decode_tps": 62.19,
+        "completion_tokens": 379,
+        "content_events": 378,
+        "elapsed_s": 6.1194,
+        "usage": {
+          "prompt_tokens": 49,
+          "prompt_tokens_details": {
+            "cached_tokens": 48
+          },
+          "prompt_time": 0.0,
+          "prompt_tokens_per_sec": "Indeterminate",
+          "completion_tokens": 379,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 6.11,
+          "completion_tokens_per_sec": 62.04,
+          "total_tokens": 428,
+          "total_time": 6.11
+        }
+      },
+      {
+        "ttft_s": 0.0435,
+        "decode_s": 6.0708,
+        "decode_tps": 62.27,
+        "completion_tokens": 379,
+        "content_events": 378,
+        "elapsed_s": 6.1145,
+        "usage": {
+          "prompt_tokens": 49,
+          "prompt_tokens_details": {
+            "cached_tokens": 48
+          },
+          "prompt_time": 0.0,
+          "prompt_tokens_per_sec": "Indeterminate",
+          "completion_tokens": 379,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 6.1,
+          "completion_tokens_per_sec": 62.11,
+          "total_tokens": 428,
+          "total_time": 6.11
+        }
+      }
+    ],
+    "ttft_mean_s": 0.0433,
+    "ttft_median_s": 0.0435,
+    "decode_mean_tps": 62.29,
+    "decode_median_tps": 62.27
+  },
+  "vram_after_throughput_mb": 93210,
+  "coding": {
+    "total_passed": 21,
+    "total_expected": 22,
+    "total_score": "21/22",
+    "benchmarks": {
+      "string_processor": {
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "total": 5,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmp_h7_k4cg\nplugins: anyio-4.13.0\ncollecting ... collected 5 items\n\ntest_string_processor.py::test_reverse_words PASSED                      [ 20%]\ntest_string_processor.py::test_count_vowels PASSED                       [ 40%]\ntest_string_processor.py::test_is_palindrome PASSED                      [ 60%]\ntest_string_processor.py::test_caesar_cipher PASSED                      [ 80%]\ntest_string_processor.py::test_most_common_word PASSED                   [100%]\n\n============================== 5 passed in 0.01s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 3192,
+        "expected": 5,
+        "raw_passed": 5,
+        "scored_passed": 5,
+        "test_count_matches_expected": true,
+        "elapsed_s": 13.2,
+        "completion_tokens": 806,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "expression_evaluator": {
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "total": 5,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmpadhabsrn\nplugins: anyio-4.13.0\ncollecting ... collected 5 items\n\ntest_expression_evaluator.py::test_basic_arithmetic PASSED               [ 20%]\ntest_expression_evaluator.py::test_operator_precedence PASSED            [ 40%]\ntest_expression_evaluator.py::test_parentheses PASSED                    [ 60%]\ntest_expression_evaluator.py::test_unary_minus PASSED                    [ 80%]\ntest_expression_evaluator.py::test_error_cases PASSED                    [100%]\n\n============================== 5 passed in 0.01s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 6882,
+        "expected": 5,
+        "raw_passed": 5,
+        "scored_passed": 5,
+        "test_count_matches_expected": true,
+        "elapsed_s": 26.11,
+        "completion_tokens": 1604,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "astar_pathfinding": {
+        "passed": 5,
+        "failed": 2,
+        "errors": 0,
+        "total": 7,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "ighted_grid_prefers_lower_cost_cells FAILED        [ 42%]\ntest_astar.py::test_no_path_exists_fully_blocked PASSED                  [ 57%]\ntest_astar.py::test_start_equals_end PASSED                              [ 71%]\ntest_astar.py::test_invalid_coordinates PASSED                           [ 85%]\ntest_astar.py::test_start_or_end_is_wall PASSED                          [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_path_around_obstacles __________________________\n\n    def test_path_around_obstacles():\n        grid = [\n            [1, 1, 1, 1],\n            [1, 0, 0, 1],\n            [1, 1, 1, 1],\n        ]\n        astar = AStarGrid(grid)\n    \n        path = astar.find_path((0, 0), (2, 3))\n    \n        assert is_valid_path(grid, path, (0, 0), (2, 3))\n>       assert path_cost(grid, path) == 6\nE       assert 5 == 6\nE        +  where 5 = path_cost([[1, 1, 1, 1], [1, 0, 0, 1], [1, 1, 1, 1]], [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (2, 3)])\n\ntest_astar.py:57: AssertionError\n_________________ test_weighted_grid_prefers_lower_cost_cells __________________\n\n    def test_weighted_grid_prefers_lower_cost_cells():\n        grid = [\n            [1, 9, 1, 1, 1],\n            [1, 9, 1, 9, 1],\n            [1, 1, 1, 9, 1],\n        ]\n        astar = AStarGrid(grid)\n    \n        path = astar.find_path((0, 0), (2, 4))\n    \n        assert is_valid_path(grid, path, (0, 0), (2, 4))\n>       assert path_cost(grid, path) == 6\nE       assert 10 == 6\nE        +  where 10 = path_cost([[1, 9, 1, 1, 1], [1, 9, 1, 9, 1], [1, 1, 1, 9, 1]], [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), ...])\n\ntest_astar.py:71: AssertionError\n=========================== short test summary info ============================\nFAILED test_astar.py::test_path_around_obstacles - assert 5 == 6\nFAILED test_astar.py::test_weighted_grid_prefers_lower_cost_cells - assert 10...\n========================= 2 failed, 5 passed in 0.02s ==========================\n",
+        "n_code_blocks": 2,
+        "response_len": 7725,
+        "expected": 6,
+        "raw_passed": 5,
+        "scored_passed": 5,
+        "test_count_matches_expected": false,
+        "elapsed_s": 36.12,
+        "completion_tokens": 2179,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "lru_cache_ttl": {
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "total": 6,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmpjsnuk0l3\nplugins: anyio-4.13.0\ncollecting ... collected 6 items\n\ntest_lru_cache.py::test_basic_get_put PASSED                             [ 16%]\ntest_lru_cache.py::test_capacity_eviction_lru_order PASSED               [ 33%]\ntest_lru_cache.py::test_ttl_expiry PASSED                                [ 50%]\ntest_lru_cache.py::test_custom_per_key_ttl PASSED                        [ 66%]\ntest_lru_cache.py::test_delete PASSED                                    [ 83%]\ntest_lru_cache.py::test_size_with_mixed_expired_and_valid_items PASSED   [100%]\n\n============================== 6 passed in 0.01s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 8086,
+        "expected": 6,
+        "raw_passed": 6,
+        "scored_passed": 6,
+        "test_count_matches_expected": true,
+        "elapsed_s": 35.46,
+        "completion_tokens": 2137,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      }
+    }
+  },
+  "vram_after_coding_mb": 93210
+}

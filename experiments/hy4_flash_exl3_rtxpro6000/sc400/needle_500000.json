@@ -1,0 +1,38 @@
+{
+  "base_url": "http://127.0.0.1:8097",
+  "model": "hy4-flash-exl3-sc4.00-f4b66a88",
+  "sessions": 1,
+  "target_tokens": 500000,
+  "answer_tokens": 64,
+  "extra_body": {
+    "chat_template_kwargs": {
+      "reasoning_effort": "no_think"
+    }
+  },
+  "depth": 0.6,
+  "phase1_wall_s": 110.873,
+  "needles": [
+    {
+      "session": 0,
+      "project": "LANTERN",
+      "expected": "915117",
+      "got": "915117",
+      "passed": true,
+      "prompt_tokens": 500016,
+      "ttft_s": 110.839,
+      "elapsed_s": 110.868,
+      "error": null
+    }
+  ],
+  "decode_at_depth": [
+    {
+      "session": 0,
+      "cached_tokens": 500018,
+      "new_prompt_tokens": 42,
+      "ttft_s": 0.448,
+      "completion_tokens": 512,
+      "decode_tok_s": 46.46098003629764,
+      "error": null
+    }
+  ]
+}

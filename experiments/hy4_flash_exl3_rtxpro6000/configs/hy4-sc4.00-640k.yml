@@ -1,0 +1,25 @@
+# Hy4-flash EXL3 SC 4.00 bpw, Engram tables streamed from the NVMe (ExLlamaV3 default).
+# cache_size and cache_mode are overridden per test run.
+network:
+  host: 127.0.0.1
+  port: 8097
+  disable_auth: true
+  api_servers: ["OAI"]
+  enable_metrics: true
+logging:
+  log_live_status: false
+model:
+  model_dir: /home/gisenberg/models-nvme
+  model_name: hy4-flash-exl3-sc4.00-f4b66a88
+  backend: exllamav3
+  max_seq_len: 655360
+  cache_size: 655360
+  cache_mode: "4,4"
+  gpu_split_auto: true
+  ngram_ram: false
+  chunk_size: 2048
+  max_batch_size: 4
+  vision: false
+  warmup: true
+  reasoning: true
+  tool_format: auto

@@ -1,0 +1,206 @@
+{
+  "model": "hy4-flash-exl3-sc4.00-f4b66a88",
+  "mode": "no-think",
+  "template_kwargs": {
+    "reasoning_effort": "high"
+  },
+  "base_url": "http://127.0.0.1:8097/v1",
+  "vram_before_mb": 93210,
+  "throughput": {
+    "prompt": "Write a Python function to compute the factorial of n recursively. Include type hints, a docstring, and one pytest test.",
+    "max_tokens": 512,
+    "warmups": [
+      {
+        "ttft_s": 0.1027,
+        "decode_s": 8.2452,
+        "decode_tps": 61.98,
+        "completion_tokens": 512,
+        "content_events": 512,
+        "elapsed_s": 8.3481,
+        "usage": {
+          "prompt_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          },
+          "prompt_time": 0.05,
+          "prompt_tokens_per_sec": 620.0,
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 8.28,
+          "completion_tokens_per_sec": 61.86,
+          "total_tokens": 558,
+          "total_time": 8.33
+        }
+      }
+    ],
+    "runs": [
+      {
+        "ttft_s": 0.042,
+        "decode_s": 8.2493,
+        "decode_tps": 61.94,
+        "completion_tokens": 512,
+        "content_events": 512,
+        "elapsed_s": 8.2915,
+        "usage": {
+          "prompt_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 45
+          },
+          "prompt_time": 0.0,
+          "prompt_tokens_per_sec": "Indeterminate",
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 8.28,
+          "completion_tokens_per_sec": 61.83,
+          "total_tokens": 558,
+          "total_time": 8.28
+        }
+      },
+      {
+        "ttft_s": 0.0411,
+        "decode_s": 8.2217,
+        "decode_tps": 62.15,
+        "completion_tokens": 512,
+        "content_events": 512,
+        "elapsed_s": 8.263,
+        "usage": {
+          "prompt_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 45
+          },
+          "prompt_time": 0.0,
+          "prompt_tokens_per_sec": "Indeterminate",
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 8.25,
+          "completion_tokens_per_sec": 62.04,
+          "total_tokens": 558,
+          "total_time": 8.26
+        }
+      },
+      {
+        "ttft_s": 0.0412,
+        "decode_s": 8.259,
+        "decode_tps": 61.87,
+        "completion_tokens": 512,
+        "content_events": 512,
+        "elapsed_s": 8.3004,
+        "usage": {
+          "prompt_tokens": 46,
+          "prompt_tokens_details": {
+            "cached_tokens": 45
+          },
+          "prompt_time": 0.0,
+          "prompt_tokens_per_sec": "Indeterminate",
+          "completion_tokens": 512,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 8.29,
+          "completion_tokens_per_sec": 61.76,
+          "total_tokens": 558,
+          "total_time": 8.29
+        }
+      }
+    ],
+    "ttft_mean_s": 0.0414,
+    "ttft_median_s": 0.0412,
+    "decode_mean_tps": 61.99,
+    "decode_median_tps": 61.94
+  },
+  "vram_after_throughput_mb": 93210,
+  "coding": {
+    "total_passed": 22,
+    "total_expected": 22,
+    "total_score": "22/22",
+    "benchmarks": {
+      "string_processor": {
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "total": 5,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmp1ndd05b0\nplugins: anyio-4.13.0\ncollecting ... collected 5 items\n\ntest_string_processor.py::test_reverse_words PASSED                      [ 20%]\ntest_string_processor.py::test_count_vowels PASSED                       [ 40%]\ntest_string_processor.py::test_is_palindrome PASSED                      [ 60%]\ntest_string_processor.py::test_caesar_cipher PASSED                      [ 80%]\ntest_string_processor.py::test_most_common_word PASSED                   [100%]\n\n============================== 5 passed in 0.01s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 3320,
+        "expected": 5,
+        "raw_passed": 5,
+        "scored_passed": 5,
+        "test_count_matches_expected": true,
+        "elapsed_s": 51.34,
+        "completion_tokens": 3051,
+        "finish_reason": "stop",
+        "reasoning_chars": 8723
+      },
+      "expression_evaluator": {
+        "passed": 6,
+        "failed": 1,
+        "errors": 0,
+        "total": 7,
+        "status": "ok",
+        "single_file": true,
+        "stdout_tail": " _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <test_expression_evaluator.ExpressionEvaluator object at 0x719c36ce2900>\nexpr = '1e2'\n\n    def _tokenize(self, expr: str) -> List[str]:\n        \"\"\"\n        Tokenize the input expression into individual tokens.\n    \n        Args:\n            expr: The expression string to tokenize\n    \n        Returns:\n            List of tokens\n    \n        Raises:\n            ValueError: For invalid characters in the expression\n        \"\"\"\n        tokens = []\n        i = 0\n    \n        while i < len(expr):\n            char = expr[i]\n    \n            # Skip whitespace\n            if char.isspace():\n                i += 1\n                continue\n    \n            # Handle numbers (integers and floats)\n            if char.isdigit() or char == '.':\n                start = i\n                dot_count = 0\n    \n                while i < len(expr) and (expr[i].isdigit() or expr[i] == '.'):\n                    if expr[i] == '.':\n                        dot_count += 1\n                        if dot_count > 1:\n                            raise ValueError(f\"Invalid number format at position {i}\")\n                    i += 1\n    \n                number = expr[start:i]\n                if number == '.':\n                    raise ValueError(f\"Invalid number format at position {start}\")\n    \n                tokens.append(number)\n                continue\n    \n            # Handle operators and parentheses\n            if char in '+-*/()':\n                tokens.append(char)\n                i += 1\n                continue\n    \n            # Invalid character\n>           raise ValueError(f\"Invalid token: '{char}' at position {i}\")\nE           ValueError: Invalid token: 'e' at position 1\n\ntest_expression_evaluator.py:97: ValueError\n=========================== short test summary info ============================\nFAILED test_expression_evaluator.py::test_edge_cases - ValueError: Invalid to...\n========================= 1 failed, 6 passed in 0.03s ==========================\n",
+        "n_code_blocks": 3,
+        "response_len": 15084,
+        "expected": 5,
+        "raw_passed": 6,
+        "scored_passed": 5,
+        "test_count_matches_expected": false,
+        "elapsed_s": 68.58,
+        "completion_tokens": 4015,
+        "finish_reason": "stop",
+        "reasoning_chars": 1396
+      },
+      "astar_pathfinding": {
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "total": 6,
+        "status": "ok",
+        "single_file": true,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmpva1q7p6r\nplugins: anyio-4.13.0\ncollecting ... collected 6 items\n\ntest_astar.py::test_simple_path_uniform_grid PASSED                      [ 16%]\ntest_astar.py::test_path_around_obstacles PASSED                         [ 33%]\ntest_astar.py::test_weighted_grid PASSED                                 [ 50%]\ntest_astar.py::test_no_path_exists PASSED                                [ 66%]\ntest_astar.py::test_start_equals_end PASSED                              [ 83%]\ntest_astar.py::test_invalid_coordinates PASSED                           [100%]\n\n============================== 6 passed in 0.01s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 5598,
+        "expected": 6,
+        "raw_passed": 6,
+        "scored_passed": 6,
+        "test_count_matches_expected": true,
+        "elapsed_s": 146.35,
+        "completion_tokens": 8371,
+        "finish_reason": "stop",
+        "reasoning_chars": 23725
+      },
+      "lru_cache_ttl": {
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "total": 6,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmppx47rn26\nplugins: anyio-4.13.0\ncollecting ... collected 6 items\n\ntest_lru_cache.py::test_basic_get_put PASSED                             [ 16%]\ntest_lru_cache.py::test_capacity_eviction_lru_order PASSED               [ 33%]\ntest_lru_cache.py::test_ttl_expiry PASSED                                [ 50%]\ntest_lru_cache.py::test_custom_per_key_ttl PASSED                        [ 66%]\ntest_lru_cache.py::test_delete PASSED                                    [ 83%]\ntest_lru_cache.py::test_size_with_mixed_expired_and_valid_items PASSED   [100%]\n\n============================== 6 passed in 0.01s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 12374,
+        "expected": 6,
+        "raw_passed": 6,
+        "scored_passed": 6,
+        "test_count_matches_expected": true,
+        "elapsed_s": 402.85,
+        "completion_tokens": 22751,
+        "finish_reason": "stop",
+        "reasoning_chars": 76344
+      }
+    }
+  },
+  "vram_after_coding_mb": 93210
+}

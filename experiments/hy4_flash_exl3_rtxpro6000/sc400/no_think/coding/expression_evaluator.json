@@ -1,0 +1,50 @@
+{
+  "id": "cmpl-8e0ba47f7674459f81597e1cc77ab88c",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "eos_reason": "stop_token",
+      "stop_str": "<\uff5chy_end:opensource\uff5c>",
+      "message": {
+        "role": "assistant",
+        "content": "Below is a complete recursive-descent implementation plus pytest tests.\n\n```python\n# expression_evaluator.py\nfrom __future__ import annotations\n\nclass ExpressionEvaluator:\n    \"\"\"Recursive-descent evaluator for +, -, *, /, parentheses, unary minus.\"\"\"\n\n    def __init__(self) -> None:\n        \"\"\"Initialize evaluator state (tokens are set per evaluate call).\"\"\"\n        self._tokens: list[str] = []\n        self._pos: int = 0\n\n    def evaluate(self, expr: str) -> float:\n        \"\"\"\n        Evaluate a mathematical expression string and return a float.\n\n        Raises:\n            ValueError: On empty input, invalid tokens, mismatched parentheses,\n                        division by zero, or malformed syntax.\n        \"\"\"\n        if not isinstance(expr, str):\n            raise ValueError(\"Expression must be a string\")\n\n        stripped = expr.strip()\n        if not stripped:\n            raise ValueError(\"Empty expression\")\n\n        self._tokens = self._tokenize(stripped)\n        self._pos = 0\n\n        result = self._parse_expression()\n\n        if self._pos != len(self._tokens):\n            token = self._tokens[self._pos]\n            raise ValueError(f\"Unexpected token: '{token}'\")\n\n        return result\n\n    def _tokenize(self, expr: str) -> list[str]:\n        \"\"\"Convert an expression string into a list of number/operator tokens.\"\"\"\n        tokens: list[str] = []\n        i = 0\n        n = len(expr)\n\n        while i < n:\n            ch = expr[i]\n\n            if ch.isspace():\n                i += 1\n                continue\n\n            if ch in \"+-*/()\":\n                tokens.append(ch)\n                i += 1\n                continue\n\n            if ch.isdigit() or ch == \".\":\n                start = i\n                dot_count = 0\n\n                while i < n and (expr[i].isdigit() or expr[i] == \".\"):\n                    if expr[i] == \".\":\n                        dot_count += 1\n                        if dot_count > 1:\n                            raise ValueError(f\"Invalid number near '{expr[start:i + 1]}'\")\n                    i += 1\n\n                token = expr[start:i]\n                if token == \".\":\n                    raise ValueError(\"Invalid token: '.'\")\n                tokens.append(token)\n                continue\n\n            raise ValueError(f\"Invalid token: '{ch}'\")\n\n        return tokens\n\n    def _current(self) -> str | None:\n        \"\"\"Return the current token, or None if at end of input.\"\"\"\n        if self._pos >= len(self._tokens):\n            return None\n        return self._tokens[self._pos]\n\n    def _consume(self) -> str:\n        \"\"\"Return the current token and advance the parser position.\"\"\"\n        token = self._current()\n        if token is None:\n            raise ValueError(\"Unexpected end of expression\")\n        self._pos += 1\n        return token\n\n    def _parse_expression(self) -> float:\n        \"\"\"Parse addition and subtraction (lowest precedence).\"\"\"\n        value = self._parse_term()\n\n        while self._current() in (\"+\", \"-\"):\n            op = self._consume()\n            right = self._parse_term()\n\n            if op == \"+\":\n                value += right\n            else:\n                value -= right\n\n        return value\n\n    def _parse_term(self) -> float:\n        \"\"\"Parse multiplication and division.\"\"\"\n        value = self._parse_unary()\n\n        while self._current() in (\"*\", \"/\"):\n            op = self._consume()\n            right = self._parse_unary()\n\n            if op == \"*\":\n                value *= right\n            else:\n                if right == 0:\n                    raise ValueError(\"Division by zero\")\n                value /= right\n\n        return value\n\n    def _parse_unary(self) -> float:\n        \"\"\"Parse unary plus/minus.\"\"\"\n        token = self._current()\n\n        if token == \"+\":\n            self._consume()\n            return self._parse_unary()\n\n        if token == \"-\":\n            self._consume()\n            return -self._parse_unary()\n\n        return self._parse_primary()\n\n    def _parse_primary(self) -> float:\n        \"\"\"Parse numbers and parenthesized expressions.\"\"\"\n        token = self._current()\n\n        if token is None:\n            raise ValueError(\"Unexpected end of expression\")\n\n        if token == \"(\":\n            self._consume()\n            value = self._parse_expression()\n\n            if self._current() != \")\":\n                raise ValueError(\"Mismatched parentheses: missing ')'\")\n\n            self._consume()\n            return value\n\n        if token == \")\":\n            raise ValueError(\"Mismatched parentheses: unexpected ')'\")\n\n        if token in (\"+\", \"-\", \"*\", \"/\"):\n            raise ValueError(f\"Unexpected operator: '{token}'\")\n\n        self._consume()\n        try:\n            return float(token)\n        except ValueError:\n            raise ValueError(f\"Invalid number: '{token}'\") from None\n```\n\n```python\n# test_expression_evaluator.py\nimport pytest\n\nfrom expression_evaluator import ExpressionEvaluator\n\n\n@pytest.fixture\ndef evaluator() -> ExpressionEvaluator:\n    return ExpressionEvaluator()\n\n\ndef test_basic_arithmetic(evaluator: ExpressionEvaluator) -> None:\n    assert evaluator.evaluate(\"2 + 3\") == 5\n    assert evaluator.evaluate(\"10 - 4\") == 6\n    assert evaluator.evaluate(\"3 * 4\") == 12\n    assert evaluator.evaluate(\"8 / 2\") == 4\n\n\ndef test_operator_precedence(evaluator: ExpressionEvaluator) -> None:\n    assert evaluator.evaluate(\"2 + 3 * 4\") == 14\n    assert evaluator.evaluate(\"10 - 6 / 2\") == 7\n    assert evaluator.evaluate(\"2 * 3 + 4 * 5\") == 26\n\n\ndef test_parentheses(evaluator: ExpressionEvaluator) -> None:\n    assert evaluator.evaluate(\"(2 + 3) * 4\") == 20\n    assert evaluator.evaluate(\"10 / (2 + 3)\") == 2\n    assert evaluator.evaluate(\"((1 + 2) * (3 + 4))\") == 21\n\n\ndef test_unary_minus(evaluator: ExpressionEvaluator) -> None:\n    assert evaluator.evaluate(\"-3\") == -3\n    assert evaluator.evaluate(\"-(2 + 1)\") == -3\n    assert evaluator.evaluate(\"2 * -3\") == -6\n    assert evaluator.evaluate(\"--5\") == 5\n\n\ndef test_error_cases(evaluator: ExpressionEvaluator) -> None:\n    with pytest.raises(ValueError, match=\"Empty expression\"):\n        evaluator.evaluate(\"   \")\n\n    with pytest.raises(ValueError, match=\"Invalid token\"):\n        evaluator.evaluate(\"2 + @\")\n\n    with pytest.raises(ValueError, match=\"Division by zero\"):\n        evaluator.evaluate(\"5 / 0\")\n\n    with pytest.raises(ValueError, match=\"Mismatched parentheses\"):\n        evaluator.evaluate(\"(2 + 3\")\n\n    with pytest.raises(ValueError, match=\"Mismatched parentheses\"):\n        evaluator.evaluate(\"2 + 3)\")\n```\n\nRun tests with:\n\n```bash\npytest -q\n```\n\nThis implementation uses a grammar equivalent to:\n\n```text\nexpression -> term (('+' | '-') term)*\nterm       -> unary (('*' | '/') unary)*\nunary      -> ('+' | '-') unary | primary\nprimary    -> NUMBER | '(' expression ')'\n```\n\nIt does not use `eval()` or `ast.literal_eval()`.",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "tool_call_id": null
+      },
+      "logprobs": null
+    }
+  ],
+  "created": 1796090080,
+  "model": "hy4-flash-exl3-sc4.00-f4b66a88",
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 191,
+    "prompt_tokens_details": {
+      "cached_tokens": 17
+    },
+    "prompt_time": 0.11,
+    "prompt_tokens_per_sec": 1581.82,
+    "completion_tokens": 1604,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "completion_time": 25.99,
+    "completion_tokens_per_sec": 61.71,
+    "total_tokens": 1795,
+    "total_time": 26.1
+  },
+  "timings": {
+    "cache_n": 17,
+    "prompt_n": 174,
+    "prompt_ms": 110.0,
+    "prompt_per_token_ms": 0.632183908045977,
+    "prompt_per_second": 1581.818181818182,
+    "predicted_n": 1604,
+    "predicted_ms": 25990.0,
+    "predicted_per_token_ms": 16.203241895261847,
+    "predicted_per_second": 61.71604463255098
+  }
+}
