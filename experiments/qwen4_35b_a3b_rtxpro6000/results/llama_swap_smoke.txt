@@ -1,0 +1,8 @@
+PASS thinking-off arithmetic: '391' reasoning=0 131.4s
+PASS high reasoning: content='There are 3 r\'s in "strawberry" (st**r**awbe**rr**y).\n\n3' reasoning_chars=803 tokens=263 0.9s
+PASS tool call (off): calls=[('get_weather', '{"city": "Paris", "unit": "celsius"}')] finish=tool_calls content="I'll check the current weather in Paris for you." 0.2s
+PASS tool result follow-up (off): 'The current weather in Paris is 14°C with overcast skies.' 0.1s
+PASS tool call (high): calls=[('get_weather', '{"city": "Paris", "unit": "celsius"}')] finish=tool_calls content='' 0.2s
+PASS tool result follow-up (high): 'The weather in Paris is currently **14°C** with overcast skies. 🌥️' 0.1s
+FAIL parallel tool calls: ['src/a.py'] 0.2s
+6/7 passed

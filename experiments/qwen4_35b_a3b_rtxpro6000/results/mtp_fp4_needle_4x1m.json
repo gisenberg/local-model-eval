@@ -1,0 +1,98 @@
+{
+  "base_url": "http://127.0.0.1:8098",
+  "model": "qwen4-35b-a3b",
+  "sessions": 4,
+  "target_tokens": 1000000,
+  "answer_tokens": 64,
+  "extra_body": {
+    "chat_template_kwargs": {
+      "reasoning_effort": "off"
+    }
+  },
+  "depth": 0.6,
+  "phase1_wall_s": 217.491,
+  "needles": [
+    {
+      "session": 0,
+      "project": "LANTERN",
+      "expected": "915117",
+      "got": "915117",
+      "passed": true,
+      "prompt_tokens": 999989,
+      "ttft_s": 0.096,
+      "elapsed_s": 0.126,
+      "error": null
+    },
+    {
+      "session": 1,
+      "project": "HARBOR",
+      "expected": "935349",
+      "got": "935349",
+      "passed": true,
+      "prompt_tokens": 999995,
+      "ttft_s": 145.419,
+      "elapsed_s": 217.467,
+      "error": null
+    },
+    {
+      "session": 2,
+      "project": "QUARTZ",
+      "expected": "646253",
+      "got": "646253",
+      "passed": true,
+      "prompt_tokens": 999990,
+      "ttft_s": 72.775,
+      "elapsed_s": 217.472,
+      "error": null
+    },
+    {
+      "session": 3,
+      "project": "MERIDIAN",
+      "expected": "621500",
+      "got": "621500",
+      "passed": true,
+      "prompt_tokens": 999993,
+      "ttft_s": 217.414,
+      "elapsed_s": 217.459,
+      "error": null
+    }
+  ],
+  "decode_at_depth": [
+    {
+      "session": 0,
+      "cached_tokens": null,
+      "new_prompt_tokens": null,
+      "ttft_s": 0.134,
+      "completion_tokens": 512,
+      "decode_tok_s": 138.12,
+      "error": null
+    },
+    {
+      "session": 1,
+      "cached_tokens": null,
+      "new_prompt_tokens": null,
+      "ttft_s": 0.445,
+      "completion_tokens": 512,
+      "decode_tok_s": 137.08,
+      "error": null
+    },
+    {
+      "session": 2,
+      "cached_tokens": null,
+      "new_prompt_tokens": null,
+      "ttft_s": 0.436,
+      "completion_tokens": 512,
+      "decode_tok_s": 141.09,
+      "error": null
+    },
+    {
+      "session": 3,
+      "cached_tokens": null,
+      "new_prompt_tokens": null,
+      "ttft_s": 0.438,
+      "completion_tokens": 512,
+      "decode_tok_s": 143.66,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "model": "qwen4-35b-a3b",
+  "mode": "no-think",
+  "template_kwargs": {
+    "reasoning_effort": "off"
+  },
+  "base_url": "http://127.0.0.1:8098/v1",
+  "vram_before_mb": 93016,
+  "throughput": {
+    "prompt": "Write a Python function to compute the factorial of n recursively. Include type hints, a docstring, and one pytest test.",
+    "max_tokens": 256,
+    "warmups": [
+      {
+        "ttft_s": 0.0724,
+        "decode_s": 0.7133,
+        "decode_tps": 357.47,
+        "completion_tokens": 256,
+        "content_events": 83,
+        "elapsed_s": 0.7858,
+        "usage": {
+          "prompt_tokens": 48,
+          "total_tokens": 304,
+          "completion_tokens": 256,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ],
+    "runs": [
+      {
+        "ttft_s": 0.0362,
+        "decode_s": 0.7645,
+        "decode_tps": 333.53,
+        "completion_tokens": 256,
+        "content_events": 86,
+        "elapsed_s": 0.8009,
+        "usage": {
+          "prompt_tokens": 48,
+          "total_tokens": 304,
+          "completion_tokens": 256,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "ttft_s": 0.0398,
+        "decode_s": 0.7632,
+        "decode_tps": 334.11,
+        "completion_tokens": 256,
+        "content_events": 86,
+        "elapsed_s": 0.8031,
+        "usage": {
+          "prompt_tokens": 48,
+          "total_tokens": 304,
+          "completion_tokens": 256,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "ttft_s": 0.0366,
+        "decode_s": 0.7643,
+        "decode_tps": 333.65,
+        "completion_tokens": 256,
+        "content_events": 86,
+        "elapsed_s": 0.8011,
+        "usage": {
+          "prompt_tokens": 48,
+          "total_tokens": 304,
+          "completion_tokens": 256,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "reasoning_tokens": 0,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ],
+    "ttft_mean_s": 0.0375,
+    "ttft_median_s": 0.0366,
+    "decode_mean_tps": 333.76,
+    "decode_median_tps": 333.65
+  },
+  "vram_after_throughput_mb": 93016,
+  "coding": {
+    "total_passed": 20,
+    "total_expected": 22,
+    "total_score": "20/22",
+    "benchmarks": {
+      "string_processor": {
+        "passed": 15,
+        "failed": 0,
+        "errors": 0,
+        "total": 15,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmpgtq1vsiz\nplugins: anyio-4.13.0\ncollecting ... collected 15 items\n\ntest_string_processor.py::TestReverseWords::test_basic_reversal PASSED   [  6%]\ntest_string_processor.py::TestReverseWords::test_extra_spaces_and_leading_trailing PASSED [ 13%]\ntest_string_processor.py::TestReverseWords::test_single_word_and_empty PASSED [ 20%]\ntest_string_processor.py::TestCountVowels::test_mixed_case PASSED        [ 26%]\ntest_string_processor.py::TestCountVowels::test_no_vowels PASSED         [ 33%]\ntest_string_processor.py::TestCountVowels::test_all_vowels PASSED        [ 40%]\ntest_string_processor.py::TestIsPalindrome::test_simple_palindrome PASSED [ 46%]\ntest_string_processor.py::TestIsPalindrome::test_palindrome_with_spaces_and_punctuation PASSED [ 53%]\ntest_string_processor.py::TestIsPalindrome::test_not_a_palindrome PASSED [ 60%]\ntest_string_processor.py::TestCaesarCipher::test_basic_shift PASSED      [ 66%]\ntest_string_processor.py::TestCaesarCipher::test_wrap_around PASSED      [ 73%]\ntest_string_processor.py::TestCaesarCipher::test_negative_shift_and_non_alpha PASSED [ 80%]\ntest_string_processor.py::TestMostCommonWord::test_basic_frequency PASSED [ 86%]\ntest_string_processor.py::TestMostCommonWord::test_tie_returns_first_occurrence PASSED [ 93%]\ntest_string_processor.py::TestMostCommonWord::test_empty_string_returns_none PASSED [100%]\n\n============================== 15 passed in 0.01s ==============================\n",
+        "n_code_blocks": 2,
+        "response_len": 6522,
+        "expected": 5,
+        "raw_passed": 15,
+        "scored_passed": 5,
+        "test_count_matches_expected": false,
+        "elapsed_s": 5.04,
+        "completion_tokens": 1568,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "expression_evaluator": {
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "total": 20,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmpwt_qmln1\nplugins: anyio-4.13.0\ncollecting ... collected 20 items\n\ntest_expression_evaluator.py::TestBasicArithmetic::test_addition_and_subtraction PASSED [  5%]\ntest_expression_evaluator.py::TestBasicArithmetic::test_multiplication_and_division PASSED [ 10%]\ntest_expression_evaluator.py::TestOperatorPrecedence::test_mul_before_add PASSED [ 15%]\ntest_expression_evaluator.py::TestOperatorPrecedence::test_div_before_sub PASSED [ 20%]\ntest_expression_evaluator.py::TestOperatorPrecedence::test_complex_precedence PASSED [ 25%]\ntest_expression_evaluator.py::TestParentheses::test_simple_grouping PASSED [ 30%]\ntest_expression_evaluator.py::TestParentheses::test_nested_grouping PASSED [ 35%]\ntest_expression_evaluator.py::TestParentheses::test_parentheses_override_precedence PASSED [ 40%]\ntest_expression_evaluator.py::TestUnaryMinus::test_unary_minus_number PASSED [ 45%]\ntest_expression_evaluator.py::TestUnaryMinus::test_unary_minus_parenthesized PASSED [ 50%]\ntest_expression_evaluator.py::TestUnaryMinus::test_double_unary_minus PASSED [ 55%]\ntest_expression_evaluator.py::TestUnaryMinus::test_unary_minus_in_expression PASSED [ 60%]\ntest_expression_evaluator.py::TestErrorCases::test_empty_expression PASSED [ 65%]\ntest_expression_evaluator.py::TestErrorCases::test_whitespace_only PASSED [ 70%]\ntest_expression_evaluator.py::TestErrorCases::test_mismatched_parentheses PASSED [ 75%]\ntest_expression_evaluator.py::TestErrorCases::test_extra_closing_paren PASSED [ 80%]\ntest_expression_evaluator.py::TestErrorCases::test_division_by_zero PASSED [ 85%]\ntest_expression_evaluator.py::TestErrorCases::test_division_by_zero_computed PASSED [ 90%]\ntest_expression_evaluator.py::TestErrorCases::test_invalid_characters PASSED [ 95%]\ntest_expression_evaluator.py::TestErrorCases::test_invalid_token_in_expression PASSED [100%]\n\n============================== 20 passed in 0.01s ==============================\n",
+        "n_code_blocks": 2,
+        "response_len": 14055,
+        "expected": 5,
+        "raw_passed": 20,
+        "scored_passed": 5,
+        "test_count_matches_expected": false,
+        "elapsed_s": 10.63,
+        "completion_tokens": 3330,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "astar_pathfinding": {
+        "passed": 4,
+        "failed": 2,
+        "errors": 0,
+        "total": 6,
+        "status": "ok",
+        "single_file": true,
+        "stdout_tail": "___________\n\nself = <test_astar.TestAStarGrid object at 0x70f83a9d5760>\n\n    def test_path_around_obstacles(self) -> None:\n        \"\"\"Path must navigate around a wall blocking the direct route.\"\"\"\n        grid = [\n            [1, 0, 1],\n            [1, 0, 1],\n            [1, 1, 1],\n        ]\n        astar = AStarGrid(grid)\n        path = astar.find_path((0, 0), (0, 2))\n    \n        assert path is not None\n        assert _is_valid_path(grid, path, (0, 0), (0, 2))\n        # Must go down, across, up: 4 moves \u00d7 cost 1 = 4\n>       assert _path_cost(grid, path) == 4\nE       assert 6 == 4\nE        +  where 6 = _path_cost([[1, 0, 1], [1, 0, 1], [1, 1, 1]], [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), ...])\n\ntest_astar.py:175: AssertionError\n_____________ TestAStarGrid.test_weighted_grid_prefers_lower_cost ______________\n\nself = <test_astar.TestAStarGrid object at 0x70f83a9d4fb0>\n\n    def test_weighted_grid_prefers_lower_cost(self) -> None:\n        \"\"\"A* should choose the cheaper detour over the direct high-cost route.\"\"\"\n        #   0   1   2\n        # 0[1, 99, 1]\n        # 1[ 1,  1, 1]\n        # 2[ 1,  1, 1]\n        grid = [\n            [1, 99, 1],\n            [1, 1, 1],\n            [1, 1, 1],\n        ]\n        astar = AStarGrid(grid)\n        path = astar.find_path((0, 0), (0, 2))\n    \n        assert path is not None\n        assert _is_valid_path(grid, path, (0, 0), (0, 2))\n        # Direct route cost: 99 + 1 = 100; detour cost: 1+1+1+1+1+1 = 6\n>       assert _path_cost(grid, path) == 6\nE       assert 4 == 6\nE        +  where 4 = _path_cost([[1, 99, 1], [1, 1, 1], [1, 1, 1]], [(0, 0), (1, 0), (1, 1), (1, 2), (0, 2)])\n\ntest_astar.py:194: AssertionError\n=========================== short test summary info ============================\nFAILED test_astar.py::TestAStarGrid::test_path_around_obstacles - assert 6 == 4\nFAILED test_astar.py::TestAStarGrid::test_weighted_grid_prefers_lower_cost - ...\n========================= 2 failed, 4 passed in 0.02s ==========================\n",
+        "n_code_blocks": 1,
+        "response_len": 8770,
+        "expected": 6,
+        "raw_passed": 4,
+        "scored_passed": 4,
+        "test_count_matches_expected": true,
+        "elapsed_s": 8.02,
+        "completion_tokens": 2570,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "lru_cache_ttl": {
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "total": 7,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.13, pytest-9.0.3, pluggy-1.6.0 -- /home/gisenberg/.micromamba/envs/cuda/bin/python3.12\ncachedir: .pytest_cache\nrootdir: /tmp/tmpdz5lvfo6\nplugins: anyio-4.13.0\ncollecting ... collected 7 items\n\ntest_lru_cache.py::TestBasicGetPut::test_put_and_get PASSED              [ 14%]\ntest_lru_cache.py::TestBasicGetPut::test_put_overwrites_existing_key PASSED [ 28%]\ntest_lru_cache.py::TestCapacityEviction::test_lru_eviction_order PASSED  [ 42%]\ntest_lru_cache.py::TestTTLExpiry::test_item_expires_after_ttl PASSED     [ 57%]\ntest_lru_cache.py::TestCustomPerKeyTTL::test_custom_ttl_overrides_default PASSED [ 71%]\ntest_lru_cache.py::TestDelete::test_delete_existing_and_nonexisting PASSED [ 85%]\ntest_lru_cache.py::TestSizeWithMixedItems::test_size_counts_only_non_expired PASSED [100%]\n\n============================== 7 passed in 0.01s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 11164,
+        "expected": 6,
+        "raw_passed": 7,
+        "scored_passed": 6,
+        "test_count_matches_expected": false,
+        "elapsed_s": 9.35,
+        "completion_tokens": 2993,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      }
+    }
+  },
+  "vram_after_coding_mb": 93016
+}

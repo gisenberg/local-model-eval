@@ -1,0 +1,41 @@
+{
+  "id": "cb808d2a02304b39b44753f6a7a9fe56",
+  "object": "chat.completion",
+  "created": 1796403118,
+  "model": "qwen4-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```python\n# string_processor.py\nfrom typing import Optional\nimport string\nimport re\nfrom collections import Counter\n\n\nclass StringProcessor:\n    \"\"\"A utility class providing various string processing methods.\"\"\"\n\n    @staticmethod\n    def reverse_words(s: str) -> str:\n        \"\"\"Reverse the order of words in a string.\n\n        Multiple spaces between words are collapsed into a single space.\n        Leading and trailing spaces are removed.\n\n        Args:\n            s: Input string.\n\n        Returns:\n            String with words in reversed order and normalized whitespace.\n        \"\"\"\n        words = s.split()\n        return \" \".join(reversed(words))\n\n    @staticmethod\n    def count_vowels(s: str) -> int:\n        \"\"\"Count the number of vowels (a, e, i, o, u) in the string.\n\n        The count is case-insensitive.\n\n        Args:\n            s: Input string.\n\n        Returns:\n            Number of vowel characters found.\n        \"\"\"\n        vowels = set(\"aeiouAEIOU\")\n        return sum(1 for ch in s if ch in vowels)\n\n    @staticmethod\n    def is_palindrome(s: str) -> bool:\n        \"\"\"Check if the string is a palindrome.\n\n        Ignores case, spaces, and punctuation.\n\n        Args:\n            s: Input string.\n\n        Returns:\n            True if the string is a palindrome, False otherwise.\n        \"\"\"\n        cleaned = \"\".join(ch.lower() for ch in s if ch.isalnum())\n        return cleaned == cleaned[::-1]\n\n    @staticmethod\n    def caesar_cipher(s: str, shift: int) -> str:\n        \"\"\"Apply a Caesar cipher with the given shift.\n\n        Only alphabetic characters (a-z, A-Z) are shifted.\n        All other characters are left unchanged.\n        Negative shifts are supported.\n\n        Args:\n            s: Input string.\n            shift: Number of positions to shift each letter.\n\n        Returns:\n            The encoded string.\n        \"\"\"\n        result = []\n        for ch in s:\n            if \"a\" <= ch <= \"z\":\n                result.append(chr((ord(ch) - ord(\"a\") + shift) % 26 + ord(\"a\")))\n            elif \"A\" <= ch <= \"Z\":\n                result.append(chr((ord(ch) - ord(\"A\") + shift) % 26 + ord(\"A\")))\n            else:\n                result.append(ch)\n        return \"\".join(result)\n\n    @staticmethod\n    def most_common_word(s: str) -> Optional[str]:\n        \"\"\"Return the most frequently occurring word in the string.\n\n        Comparison is case-insensitive. If there is a tie, the word that\n        appears first in the string is returned. Returns None for empty\n        or whitespace-only strings.\n\n        Args:\n            s: Input string.\n\n        Returns:\n            The most common word, or None if the string is empty.\n        \"\"\"\n        words = s.split()\n        if not words:\n            return None\n\n        # Normalize to lowercase for counting, but track first occurrence order\n        lower_words = [w.lower() for w in words]\n        freq = Counter(lower_words)\n        max_count = max(freq.values())\n\n        # Return the first word (by original order) that has the max frequency\n        for word in lower_words:\n            if freq[word] == max_count:\n                return word\n\n        return None  # unreachable, but satisfies type checker\n```\n\n---\n\n```python\n# test_string_processor.py\nimport pytest\nfrom string_processor import StringProcessor\n\n\nclass TestReverseWords:\n    \"\"\"Tests for StringProcessor.reverse_words.\"\"\"\n\n    def test_basic_reversal(self):\n        assert StringProcessor.reverse_words(\"hello world foo\") == \"foo world hello\"\n\n    def test_extra_spaces_and_leading_trailing(self):\n        assert StringProcessor.reverse_words(\"  one   two  three  \") == \"three two one\"\n\n    def test_single_word_and_empty(self):\n        assert StringProcessor.reverse_words(\"hello\") == \"hello\"\n        assert StringProcessor.reverse_words(\"\") == \"\"\n        assert StringProcessor.reverse_words(\"   \") == \"\"\n\n\nclass TestCountVowels:\n    \"\"\"Tests for StringProcessor.count_vowels.\"\"\"\n\n    def test_mixed_case(self):\n        assert StringProcessor.count_vowels(\"Hello World\") == 3  # e, o, o\n\n    def test_no_vowels(self):\n        assert StringProcessor.count_vowels(\"rhythm\") == 0\n\n    def test_all_vowels(self):\n        assert StringProcessor.count_vowels(\"aeiouAEIOU\") == 10\n\n\nclass TestIsPalindrome:\n    \"\"\"Tests for StringProcessor.is_palindrome.\"\"\"\n\n    def test_simple_palindrome(self):\n        assert StringProcessor.is_palindrome(\"racecar\") is True\n\n    def test_palindrome_with_spaces_and_punctuation(self):\n        assert StringProcessor.is_palindrome(\"A man, a plan, a canal! Panama\") is True\n\n    def test_not_a_palindrome(self):\n        assert StringProcessor.is_palindrome(\"hello\") is False\n\n\nclass TestCaesarCipher:\n    \"\"\"Tests for StringProcessor.caesar_cipher.\"\"\"\n\n    def test_basic_shift(self):\n        assert StringProcessor.caesar_cipher(\"abc\", 3) == \"def\"\n\n    def test_wrap_around(self):\n        assert StringProcessor.caesar_cipher(\"xyz\", 3) == \"abc\"\n\n    def test_negative_shift_and_non_alpha(self):\n        assert StringProcessor.caesar_cipher(\"def\", -3) == \"abc\"\n        assert StringProcessor.caesar_cipher(\"Hello, World!\", 1) == \"Ifmmp, Xpsme!\"\n\n\nclass TestMostCommonWord:\n    \"\"\"Tests for StringProcessor.most_common_word.\"\"\"\n\n    def test_basic_frequency(self):\n        assert StringProcessor.most_common_word(\"apple banana apple cherry\") == \"apple\"\n\n    def test_tie_returns_first_occurrence(self):\n        # \"cat\" appears first and is tied with \"dog\" (2 each)\n        assert StringProcessor.most_common_word(\"cat dog cat dog\") == \"cat\"\n\n    def test_empty_string_returns_none(self):\n        assert StringProcessor.most_common_word(\"\") is None\n        assert StringProcessor.most_common_word(\"   \") is None\n```\n\n---\n\n## How to run\n\n```bash\npip install pytest\npytest test_string_processor.py -v\n```\n\n## Key design decisions\n\n| Decision | Rationale |\n|----------|-----------|\n| All methods are `@staticmethod` | The class is stateless; no instance data is needed. |\n| `split()` for word reversal | Python's `str.split()` with no args already handles multiple/leading/trailing spaces. |\n| `isalnum()` for palindrome check | Filters out all punctuation and whitespace in one clean check. |\n| `Counter` + iteration for `most_common_word` | `Counter.most_common()` doesn't guarantee first-occurrence order on ties, so we iterate the original word list to find the first word with the max frequency. |\n| `% 26` modular arithmetic in Caesar cipher | Handles both positive and negative shifts, and wrap-around, in a single expression. |",
+        "reasoning_content": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "matched_stop": 248046
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 244,
+    "total_tokens": 1812,
+    "completion_tokens": 1568,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "reasoning_tokens": 0,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "metadata": {
+    "weight_version": "default",
+    "weight_versions": [
+      {
+        "version": "default",
+        "start": 0,
+        "end": 1568
+      }
+    ]
+  }
+}

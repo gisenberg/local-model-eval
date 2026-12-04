@@ -1,0 +1,8 @@
+PASS thinking-off arithmetic: '391' reasoning=0 0.1s
+PASS high reasoning: content='he r\'s appear in "st**r**aw" (one) and "be**rr**y" (two).\n\n3' reasoning_chars=687 tokens=254 0.7s
+PASS tool call (off): calls=[('get_weather', '{"city": "Paris", "unit": "celsius"}')] finish=tool_calls content='' 0.2s
+PASS tool result follow-up (off): 'The current weather in Paris is **14°C** with overcast skies.' 0.1s
+PASS tool call (high): calls=[('get_weather', '{"city": "Paris", "unit": "celsius"}')] finish=tool_calls content='' 0.2s
+PASS tool result follow-up (high): 'The weather in Paris is currently **14°C** with overcast skies. ☁️' 0.2s
+PASS parallel tool calls: ['src/a.py', 'src/b.py'] 0.3s
+7/7 passed

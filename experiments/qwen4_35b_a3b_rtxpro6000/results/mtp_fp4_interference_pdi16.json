@@ -1,0 +1,10 @@
+{
+  "prefill_tokens": 500000,
+  "prefill_ttft_s": 46.15,
+  "decode_events_per_s_before": 110.3,
+  "decode_events_per_s_during_prefill": 24.2,
+  "decode_events_per_s_after": 108.0,
+  "max_gap_during_prefill_s": 0.605,
+  "max_gap_overall_s": 0.605,
+  "decode_events": 5467
+}
