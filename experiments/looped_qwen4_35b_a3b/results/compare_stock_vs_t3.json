@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "file": "stock_graded.jsonl",
+    "samples": 350,
+    "passed": 197,
+    "pass_rate": 0.5629,
+    "by_difficulty": {
+      "easy": "83/86 (96.5%)",
+      "hard": "46/160 (28.7%)",
+      "medium": "68/104 (65.4%)"
+    },
+    "cut_off": 110,
+    "mean_completion_tokens": 12175,
+    "failure_reasons": {
+      "finish_reason=length": 110,
+      "wrong_answer": 36,
+      "runtime_error": 6,
+      "timeout": 1
+    }
+  },
+  "candidate": {
+    "file": "t3_graded.jsonl",
+    "samples": 350,
+    "passed": 197,
+    "pass_rate": 0.5629,
+    "by_difficulty": {
+      "easy": "80/86 (93.0%)",
+      "hard": "46/160 (28.7%)",
+      "medium": "71/104 (68.3%)"
+    },
+    "cut_off": 113,
+    "mean_completion_tokens": 12497,
+    "failure_reasons": {
+      "wrong_answer": 31,
+      "finish_reason=length": 113,
+      "runtime_error": 7,
+      "timeout": 2
+    }
+  },
+  "paired": {
+    "problems": 175,
+    "mean_difference_pp": 0.0,
+    "bootstrap_95ci_pp": [
+      -3.71,
+      3.71
+    ],
+    "problems_candidate_higher": 14,
+    "problems_candidate_lower": 15,
+    "problems_tied": 146,
+    "sign_test_p": 1.0
+  }
+}
