@@ -1,0 +1,231 @@
+{
+  "base_url": "http://127.0.0.1:8091/v1",
+  "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+  "checks": {
+    "basic_generation": true,
+    "reasoning_answer": true,
+    "reasoning_accepted": true,
+    "single_tool_call": true,
+    "tool_name": true,
+    "tool_arguments": true,
+    "tool_followup": true
+  },
+  "passed": 7,
+  "total": 7,
+  "responses": {
+    "basic": {
+      "id": "cmpl-cd4bc2c80f2648259d21e6cef3b955d9",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "eos_reason": "stop_token",
+          "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "message": {
+            "role": "assistant",
+            "content": "MIMO_OK",
+            "reasoning_content": "We need answer exactly M\nIMO_OK. Need no other.",
+            "tool_calls": null,
+            "tool_call_id": null
+          },
+          "logprobs": null
+        }
+      ],
+      "created": 1797403346,
+      "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+      "object": "chat.completion",
+      "usage": {
+        "prompt_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_time": 0.47,
+        "prompt_tokens_per_sec": 87.23,
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "completion_time": 0.43,
+        "completion_tokens_per_sec": 41.48,
+        "total_tokens": 59,
+        "total_time": 0.91
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 41,
+        "prompt_ms": 470.0,
+        "prompt_per_token_ms": 11.463414634146341,
+        "prompt_per_second": 87.23404255319149,
+        "predicted_n": 18,
+        "predicted_ms": 430.0,
+        "predicted_per_token_ms": 23.88888888888889,
+        "predicted_per_second": 41.86046511627907
+      },
+      "_client_elapsed_s": 0.9279
+    },
+    "reasoning": {
+      "id": "cmpl-118adfef80f74cea94b970c02111691f",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "eos_reason": "stop_token",
+          "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "message": {
+            "role": "assistant",
+            "content": "17 \u00d7 24 = **408**.",
+            "reasoning_content": "We need answer compute 17*24. Think briefly verify second way. 17*24 = 17*(20+4)=340+68=408. Verify 24*(10+7)=240+168=408. Concise final answer.",
+            "tool_calls": null,
+            "tool_call_id": null
+          },
+          "logprobs": null
+        }
+      ],
+      "created": 1797403348,
+      "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+      "object": "chat.completion",
+      "usage": {
+        "prompt_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_time": 0.44,
+        "prompt_tokens_per_sec": 120.45,
+        "completion_tokens": 62,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "completion_time": 1.25,
+        "completion_tokens_per_sec": 49.55,
+        "total_tokens": 115,
+        "total_time": 1.69
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 53,
+        "prompt_ms": 440.0,
+        "prompt_per_token_ms": 8.30188679245283,
+        "prompt_per_second": 120.45454545454547,
+        "predicted_n": 62,
+        "predicted_ms": 1250.0,
+        "predicted_per_token_ms": 20.161290322580644,
+        "predicted_per_second": 49.6
+      },
+      "_client_elapsed_s": 1.699
+    },
+    "tool_call": {
+      "id": "cmpl-54a0beea28b046b9bda2ab11f5bc9926",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "tool_calls",
+          "eos_reason": "stop_token",
+          "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "message": {
+            "role": "assistant",
+            "content": null,
+            "reasoning_content": "We need call tool. Need not guess. Use commentary.",
+            "tool_calls": [
+              {
+                "id": "call_30c395dd885c4147bd9d2ddb",
+                "function": {
+                  "name": "lookup_record",
+                  "arguments": "{\"record_id\": \"alpha-7\"}"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ],
+            "tool_call_id": null
+          },
+          "logprobs": null
+        }
+      ],
+      "created": 1797403353,
+      "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+      "object": "chat.completion",
+      "usage": {
+        "prompt_tokens": 339,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_time": 4.01,
+        "prompt_tokens_per_sec": 84.54,
+        "completion_tokens": 55,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "completion_time": 1.02,
+        "completion_tokens_per_sec": 53.73,
+        "total_tokens": 394,
+        "total_time": 5.04
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 339,
+        "prompt_ms": 4010.0,
+        "prompt_per_token_ms": 11.828908554572271,
+        "prompt_per_second": 84.53865336658355,
+        "predicted_n": 55,
+        "predicted_ms": 1020.0,
+        "predicted_per_token_ms": 18.545454545454547,
+        "predicted_per_second": 53.92156862745098
+      },
+      "_client_elapsed_s": 5.0415
+    },
+    "tool_followup": {
+      "id": "cmpl-a5e8662518dd4cbca111886bd3516f07",
+      "choices": [
+        {
+          "index": 0,
+          "finish_reason": "stop",
+          "eos_reason": "stop_token",
+          "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "message": {
+            "role": "assistant",
+            "content": "The record `alpha-7` has value **42**.",
+            "reasoning_content": "Now report value.",
+            "tool_calls": null,
+            "tool_call_id": null
+          },
+          "logprobs": null
+        }
+      ],
+      "created": 1797403354,
+      "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+      "object": "chat.completion",
+      "usage": {
+        "prompt_tokens": 416,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_time": 0.64,
+        "prompt_tokens_per_sec": 250.0,
+        "completion_tokens": 18,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "completion_time": 0.29,
+        "completion_tokens_per_sec": 62.56,
+        "total_tokens": 434,
+        "total_time": 0.93
+      },
+      "timings": {
+        "cache_n": 256,
+        "prompt_n": 160,
+        "prompt_ms": 640.0,
+        "prompt_per_token_ms": 4.0,
+        "prompt_per_second": 250.0,
+        "predicted_n": 18,
+        "predicted_ms": 290.0,
+        "predicted_per_token_ms": 16.11111111111111,
+        "predicted_per_second": 62.068965517241374
+      },
+      "_client_elapsed_s": 0.9376
+    }
+  }
+}

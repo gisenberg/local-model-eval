@@ -30,3 +30,4 @@ experiments/image_to_3d_eval/.venv-*/
 experiments/image_to_3d_eval/hf_cache/
 experiments/image_to_3d_eval/output/
 experiments/image_to_3d_eval/third_party/
+/.venv-bench/

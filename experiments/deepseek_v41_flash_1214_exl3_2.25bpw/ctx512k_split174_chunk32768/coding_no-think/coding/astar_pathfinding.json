@@ -1,0 +1,50 @@
+{
+  "id": "cmpl-aa3ee423cb264978bd020481b8577dd1",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "eos_reason": "stop_token",
+      "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+      "message": {
+        "role": "assistant",
+        "content": "```python\nfrom __future__ import annotations\n\nimport heapq\nfrom typing import Dict, List, Optional, Tuple\n\nCoord = Tuple[int, int]\n\n\nclass AStarGrid:\n    \"\"\"A* pathfinding on a weighted 2D grid with 4-directional movement.\"\"\"\n\n    def __init__(self, grid: List[List[int]]) -> None:\n        \"\"\"Initialize the grid. Values are movement costs; 0 means impassable.\"\"\"\n        if not grid or not grid[0]:\n            raise ValueError(\"Grid must be non-empty\")\n        self.grid = grid\n        self.rows = len(grid)\n        self.cols = len(grid[0])\n        for row in grid:\n            if len(row) != self.cols:\n                raise ValueError(\"Grid rows must have equal length\")\n\n    def _in_bounds(self, r: int, c: int) -> bool:\n        \"\"\"Return True if (r, c) lies within the grid.\"\"\"\n        return 0 <= r < self.rows and 0 <= c < self.cols\n\n    def _passable(self, r: int, c: int) -> bool:\n        \"\"\"Return True if the cell is not a wall (cost > 0).\"\"\"\n        return self.grid[r][c] > 0\n\n    def _heuristic(self, a: Coord, b: Coord) -> int:\n        \"\"\"Manhattan distance heuristic between two coordinates.\"\"\"\n        return abs(a[0] - b[0]) + abs(a[1] - b[1])\n\n    def _neighbors(self, r: int, c: int) -> List[Coord]:\n        \"\"\"Return passable 4-directional neighbors of (r, c).\"\"\"\n        result: List[Coord] = []\n        for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):\n            nr, nc = r + dr, c + dc\n            if self._in_bounds(nr, nc) and self._passable(nr, nc):\n                result.append((nr, nc))\n        return result\n\n    def find_path(self, start: Coord, end: Coord) -> Optional[List[Coord]]:\n        \"\"\"Find the minimum-cost path from start to end (inclusive).\n\n        Returns None if no path exists. Raises ValueError if start or end is\n        out of bounds. Returns [start] if start == end. Returns None if start\n        or end is a wall.\n        \"\"\"\n        if not self._in_bounds(*start) or not self._in_bounds(*end):\n            raise ValueError(\"Start or end coordinate is out of bounds\")\n\n        if start == end:\n            return [start] if self._passable(*start) else None\n\n        if not self._passable(*start) or not self._passable(*end):\n            return None\n\n        # g_score: cost from start to node\n        g_score: Dict[Coord, int] = {start: 0}\n        # came_from: predecessor of each node on the best known path\n        came_from: Dict[Coord, Coord] = {}\n\n        # Open set as a min-heap of (f_score, tie_breaker, coord)\n        # tie_breaker keeps heap comparisons deterministic when f_scores tie.\n        counter = 0\n        open_heap: List[Tuple[int, int, Coord]] = [\n            (self._heuristic(start, end), counter, start)\n        ]\n        closed: set[Coord] = set()\n\n        while open_heap:\n            _, _, current = heapq.heappop(open_heap)\n            if current in closed:\n                continue\n            closed.add(current)\n\n            if current == end:\n                # Reconstruct path\n                path: List[Coord] = [current]\n                while current in came_from:\n                    current = came_from[current]\n                    path.append(current)\n                path.reverse()\n                return path\n\n            for neighbor in self._neighbors(*current):\n                if neighbor in closed:\n                    continue\n                tentative_g = g_score[current] + self.grid[neighbor[0]][neighbor[1]]\n                if neighbor not in g_score or tentative_g < g_score[neighbor]:\n                    g_score[neighbor] = tentative_g\n                    came_from[neighbor] = current\n                    f = tentative_g + self._heuristic(neighbor, end)\n                    counter += 1\n                    heapq.heappush(open_heap, (f, counter, neighbor))\n\n        return None\n```\n\n```python\nimport pytest\nfrom astar_grid import AStarGrid\n\n\ndef path_cost(grid, path):\n    \"\"\"Total cost of entering every cell in path except the start cell.\"\"\"\n    return sum(grid[r][c] for r, c in path[1:])\n\n\ndef test_simple_path_uniform_grid():\n    grid = [[1] * 5 for _ in range(5)]\n    astar = AStarGrid(grid)\n    path = astar.find_path((0, 0), (4, 4))\n    assert path is not None\n    assert path[0] == (0, 0) and path[-1] == (4, 4)\n    # 4-directional Manhattan path length is 8 moves\n    assert len(path) == 9\n    # Every step must be adjacent (no diagonals)\n    for (r1, c1), (r2, c2) in zip(path, path[1:]):\n        assert abs(r1 - r2) + abs(c1 - c2) == 1\n    assert path_cost(grid, path) == 8\n\n\ndef test_path_around_obstacles():\n    grid = [\n        [1, 1, 1, 1, 1],\n        [1, 0, 0, 0, 1],\n        [1, 1, 1, 0, 1],\n        [1, 0, 1, 1, 1],\n        [1, 1, 1, 1, 1],\n    ]\n    astar = AStarGrid(grid)\n    path = astar.find_path((0, 0), (4, 4))\n    assert path is not None\n    assert path[0] == (0, 0) and path[-1] == (4, 4)\n    # No cell in path may be a wall\n    for r, c in path:\n        assert grid[r][c] > 0\n    # Adjacency check\n    for (r1, c1), (r2, c2) in zip(path, path[1:]):\n        assert abs(r1 - r2) + abs(c1 - c2) == 1\n    # Optimal cost: must go around the obstacle block\n    assert path_cost(grid, path) == 8\n\n\ndef test_weighted_grid_prefers_low_cost():\n    # Direct route through expensive cells vs. detour through cheap cells\n    grid = [\n        [1, 1, 1, 1, 1],\n        [1, 9, 9, 9, 1],\n        [1, 1, 1, 1, 1],\n        [1, 9, 9, 9, 1],\n        [1, 1, 1, 1, 1],\n    ]\n    astar = AStarGrid(grid)\n    path = astar.find_path((0, 0), (4, 4))\n    assert path is not None\n    assert path[0] == (0, 0) and path[-1] == (4, 4)\n    # Optimal path should avoid the 9-cost cells entirely\n    for r, c in path:\n        assert grid[r][c] == 1\n    # Cost of a pure 1-cost path of length 8 moves\n    assert path_cost(grid, path) == 8\n\n\ndef test_no_path_exists():\n    grid = [\n        [1, 1, 0, 1, 1],\n        [1, 1, 0, 1, 1],\n        [1, 1, 0, 1, 1],\n        [1, 1, 0, 1, 1],\n        [1, 1, 0, 1, 1],\n    ]\n    astar = AStarGrid(grid)\n    assert astar.find_path((0, 0), (0, 4)) is None\n\n\ndef test_start_equals_end():\n    grid = [[1, 1], [1, 1]]\n    astar = AStarGrid(grid)\n    assert astar.find_path((1, 1), (1, 1)) == [(1, 1)]\n\n\ndef test_invalid_coordinates():\n    grid = [[1, 1], [1, 1]]\n    astar = AStarGrid(grid)\n    with pytest.raises(ValueError):\n        astar.find_path((-1, 0), (1, 1))\n    with pytest.raises(ValueError):\n        astar.find_path((0, 0), (2, 0))\n    with pytest.raises(ValueError):\n        astar.find_path((0, 0), (0, 5))\n```\n\nNotes on the implementation:\n\n- **Optimality**: A* with an admissible heuristic (Manhattan distance on a grid where every step costs \u2265 1) guarantees the first time `end` is popped from the open heap, its `g_score` is optimal. The `closed` set prevents re-expansion of settled nodes.\n- **Tie-breaking**: A monotonically increasing counter is included in heap entries so that equal `f_score` values don't cause `heapq` to compare tuples containing coordinates (which would still work, but the counter makes ordering deterministic and avoids unnecessary comparisons).\n- **Edge cases**: `start == end` returns `[start]` (or `None` if that cell is a wall); out-of-bounds raises `ValueError`; wall start/end returns `None`.\n- **Cost accounting**: The cost of entering the start cell is not counted (standard convention); every subsequent cell's cost is added. The tests assert this convention explicitly.",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "tool_call_id": null
+      },
+      "logprobs": null
+    }
+  ],
+  "created": 1797406757,
+  "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 277,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_time": 0.92,
+    "prompt_tokens_per_sec": 301.09,
+    "completion_tokens": 2159,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "completion_time": 30.38,
+    "completion_tokens_per_sec": 71.06,
+    "total_tokens": 2436,
+    "total_time": 31.31
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 277,
+    "prompt_ms": 920.0,
+    "prompt_per_token_ms": 3.32129963898917,
+    "prompt_per_second": 301.0869565217391,
+    "predicted_n": 2159,
+    "predicted_ms": 30380.0,
+    "predicted_per_token_ms": 14.071329319129227,
+    "predicted_per_second": 71.06649111257407
+  }
+}

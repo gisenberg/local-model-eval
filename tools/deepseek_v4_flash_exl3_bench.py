@@ -178,6 +178,7 @@ def coding(
     kwargs: dict[str, Any],
     max_tokens: int,
     artifacts_dir: Path,
+    temperature: float = 0,
 ) -> dict[str, Any]:
     artifacts_dir.mkdir(parents=True, exist_ok=True)
     results: dict[str, Any] = {}
@@ -190,7 +191,7 @@ def coding(
                 "model": model,
                 "messages": [{"role": "user", "content": load_prompt(bench_name)}],
                 "max_tokens": max_tokens,
-                "temperature": 0,
+                "temperature": temperature,
                 "stream": False,
                 "stream_options": {"include_usage": True},
                 "chat_template_kwargs": kwargs,
@@ -242,6 +243,12 @@ def main() -> int:
     parser.add_argument("--throughput-tokens", type=int, default=256)
     parser.add_argument("--coding-tokens", type=int, default=16384)
     parser.add_argument(
+        "--coding-temperature",
+        type=float,
+        default=0,
+        help="Sampling temperature for the coding suite.",
+    )
+    parser.add_argument(
         "--skip-coding",
         action="store_true",
         help="Run only the throughput portion of the benchmark.",
@@ -265,6 +272,7 @@ def main() -> int:
         "mode": args.mode,
         "template_kwargs": kwargs,
         "base_url": args.base_url,
+        "coding_temperature": args.coding_temperature,
         "vram_before_mb": vram_used_mb(),
         "throughput": throughput(
             endpoint,
@@ -283,6 +291,7 @@ def main() -> int:
             kwargs,
             args.coding_tokens,
             args.output_dir / "coding",
+            args.coding_temperature,
         )
         result["vram_after_coding_mb"] = vram_used_mb()
     output_path = args.output_dir / "results.json"

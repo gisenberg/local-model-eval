@@ -28,7 +28,7 @@ LLAMA_DIR = "/home/gisenberg/llama/llama-b8826"  # Vulkan build, will override f
 MODELS_ROOT = "/home/gisenberg/models"
 PORT = int(os.environ.get("LLAMA_PORT", "8080"))
 OUTPUT_ROOT = REPO / "experiments/rtxpro6000_coding"
-PYTEST = "/home/gisenberg/.micromamba/envs/cuda/bin/pytest"
+PYTEST = str(Path(__file__).resolve().parent.parent / ".venv-bench/bin/pytest")
 # Which benchmarks to run, and the expected test count
 BENCHMARKS = [
     ("string_processor", 5, "string_processor"),

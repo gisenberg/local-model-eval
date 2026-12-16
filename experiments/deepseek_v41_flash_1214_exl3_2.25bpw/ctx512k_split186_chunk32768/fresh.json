@@ -1,0 +1,128 @@
+[
+ {
+  "prompt": "Write a Rust LRU cache with generic keys and unit tests.",
+  "usage": {
+   "prompt_tokens": 17,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.29,
+   "prompt_tokens_per_sec": 58.62,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 18.8,
+   "completion_tokens_per_sec": 42.55,
+   "total_tokens": 817,
+   "total_time": 19.09
+  },
+  "text": "# LRU Cache in Rust\n\nHere's a complete implementation of a generic LRU (Least Recently Used) cache with unit tests.\n\n```rust\nuse std::collections::HashMap;\nuse std::hash::Hash;\n\n/// A fixed-capacity LRU cache with generic keys and values.\n///\n/// When the cache is full and a new entry is inserted, the least recently\n/// used entry is evicted. Accessing an entry (via `get` or `get_mut`) marks\n/// it as most recently used.\npub struct LruCache<K, V> {\n    capacity: usize,\n    map: HashMap<K, Entry<V>>,\n    /// Doubly-linked list of keys, ordered from least to most recently used.\n    /// We store keys in the list and values in the map.\n    order: Vec<K>,\n}\n\nstruct Entry<V> {\n    value: V,\n}\n\nimpl<K: Eq + Hash + Clone, V> LruCache<K, V> {\n    /// Create a new cache with the given capacity.\n    ///\n    /// # Panics\n    /// Panics if `capacity` is zero.\n    pub fn new(capacity: usize) -> Self {\n        assert!(capacity > 0, \"capacity must be greater than zero\");\n        Self {\n            capacity,\n            map: HashMap::with_capacity(capacity),\n            order: Vec::with_capacity(capacity),\n        }\n    }\n\n    /// Number of entries currently in the cache.\n    pub fn len(&self) -> usize {\n        self.map.len()\n    }\n\n    /// Returns true if the cache is empty.\n    pub fn is_empty(&self) -> bool {\n        self.map.is_empty()\n    }\n\n    /// Maximum number of entries the cache can hold.\n    pub fn capacity(&self) -> usize {\n        self.capacity\n    }\n\n    /// Look up a key, marking it as most recently used.\n    pub fn get(&mut self, key: &K) -> Option<&V> {\n        if self.map.contains_key(key) {\n            self.touch(key);\n            Some(&self.map[key].value)\n        } else {\n            None\n        }\n    }\n\n    /// Look up a key mutably, marking it as most recently used.\n    pub fn get_mut(&mut self, key: &K) -> Option<&mut V> {\n        if self.map.contains_key(key) {\n            self.touch(key);\n            Some(&mut self.map.get_mut(key).unwrap().value)\n        } else {\n            None\n        }\n    }\n\n    /// Insert a key/value pair. If the key already exists, its value is\n    /// replaced and it becomes most recently used. If the cache is full,\n    /// the least recently used entry is evicted.\n    pub fn put(&mut self, key: K, value: V) {\n        if self.map.contains_key(&key) {\n            // Update existing entry and mark as most recently used.\n            self.map.get_mut(&key).unwrap().value = value;\n            self.touch(&key);\n            return;\n        }\n\n        // Evict the least recently used entry if at capacity.\n        if self.map.len() == self.capacity {\n            let lru_key = self.order.remove(0);\n            self.map.remove(&lru_key);\n        }\n\n        self.map.insert(key.clone(), Entry { value });\n        self.order.push(key);\n    }\n\n    /// Remove a key from the cache, returning its value if present.\n    pub fn remove(&mut self, key: &K) -> Option<V> {\n        if let Some(entry) = self.map.remove(key) {\n            if let Some(pos) = self.order.iter().position(|k| k == key) {\n                self.order.remove(pos);\n            }\n            Some(entry.value)\n        } else {\n            None\n        }\n    }\n\n    /// Returns true if"
+ },
+ {
+  "prompt": "Summarise the causes of the 1848 revolutions in Europe in about 500 words.",
+  "usage": {
+   "prompt_tokens": 22,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.33,
+   "prompt_tokens_per_sec": 66.67,
+   "completion_tokens": 623,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 9.71,
+   "completion_tokens_per_sec": 64.16,
+   "total_tokens": 645,
+   "total_time": 10.04
+  },
+  "text": "The revolutions of 1848, often called the \"Springtime of Peoples,\" erupted across much of Europe\u2014from France and the Italian states to the German lands, the Austrian Empire, and beyond. Historians generally point to a combination of long-term structural pressures and immediate triggers.\n\n**Economic and social strain.** The 1840s brought a severe economic crisis: poor harvests, rising food prices, and industrial unemployment combined with the disruptive effects of early industrialization. Urban workers and peasants suffered acutely, and the gap between a growing middle class and entrenched aristocratic elites fueled demands for political voice. Population growth and rural poverty pushed many toward radicalism.\n\n**Political discontent and liberalism.** Across Europe, liberals and nationalists challenged the post-Napoleonic order established at the Congress of Vienna (1815). They demanded constitutional government, civil liberties, representative assemblies, and national self-determination. In the German and Italian states, fragmentation and foreign or dynastic rule bred nationalist agitation; in the Habsburg Empire, subject nationalities\u2014Hungarians, Czechs, Poles, Italians\u2014sought autonomy or independence. Liberal and radical clubs, newspapers, and petitions created a vibrant public sphere that rulers increasingly tried to suppress.\n\n**The example of France.** The immediate spark came in February 1848, when Parisian crowds forced King Louis-Philippe to abdicate and a republic was proclaimed. News spread rapidly via telegraph and press, inspiring uprisings in Vienna, Berlin, Milan, Budapest, and elsewhere within weeks. The French example demonstrated that street protest could topple a regime, emboldening reformers across the continent.\n\n**Weakness and miscalculation of regimes.** Many governments were caught off guard. Metternich, the architect of conservative order, fled Vienna; monarchs in Berlin and elsewhere conceded constitutions and reforms under pressure. Rulers' initial concessions\u2014liberal ministries, elected assemblies, promises of national autonomy\u2014encouraged further demands, escalating conflict.\n\n**Nationalist rivalries and divisions among revolutionaries.** The movements were heterogeneous: liberals, democrats, socialists, and nationalists often pursued conflicting goals. In the Habsburg lands, Hungarian demands clashed with Croatian and Romanian aspirations; in Germany, the Frankfurt Parliament struggled over whether to include Austria and how to define the nation. These divisions weakened the revolutionary front and made coordinated action difficult.\n\n**Conservative recovery and external intervention.** Once the initial shock passed, established powers regrouped. The army and bureaucracy remained largely loyal; monarchs revoked concessions and used force. Crucially, external intervention tipped the balance\u2014Russian troops helped crush the Hungarian revolution in 1849, and French forces intervened in Italy. By 1849\u201350, most revolutions had been defeated, though the experience left lasting legacies: the end of serfdom in parts of Central Europe, strengthened nationalism, and lessons that shaped later unification movements in Germany and Italy.\n\nIn sum, 1848 combined economic distress, liberal and nationalist grievances, the contagious example of France, and temporary regime weakness\u2014but revolutionary disunity and conservative military recovery ultimately defeated it."
+ },
+ {
+  "prompt": "Design a PostgreSQL schema for a library with loans, holds and fines, and explain the indexes.",
+  "usage": {
+   "prompt_tokens": 23,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.29,
+   "prompt_tokens_per_sec": 79.31,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 15.56,
+   "completion_tokens_per_sec": 51.42,
+   "total_tokens": 823,
+   "total_time": 15.85
+  },
+  "text": "# Library Management Schema\n\nBelow is a PostgreSQL schema covering books, copies, patrons, loans, holds, and fines. I'll explain the design choices and the indexes at the end.\n\n## Schema\n\n```sql\n-- ============================================================\n-- Core catalog\n-- ============================================================\n\nCREATE TABLE authors (\n    author_id      BIGSERIAL PRIMARY KEY,\n    name           TEXT NOT NULL,\n    created_at     TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n\nCREATE TABLE publishers (\n    publisher_id   BIGSERIAL PRIMARY KEY,\n    name           TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE books (\n    book_id        BIGSERIAL PRIMARY KEY,\n    isbn           VARCHAR(20) UNIQUE,          -- nullable: pre-ISBN items\n    title          TEXT NOT NULL,\n    subtitle       TEXT,\n    publisher_id   BIGINT REFERENCES publishers(publisher_id),\n    publication_year SMALLINT,\n    language       VARCHAR(8) DEFAULT 'en',\n    created_at     TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n\nCREATE TABLE book_authors (\n    book_id        BIGINT NOT NULL REFERENCES books(book_id) ON DELETE CASCADE,\n    author_id      BIGINT NOT NULL REFERENCES authors(author_id) ON DELETE CASCADE,\n    role           TEXT NOT NULL DEFAULT 'author',  -- author, editor, translator\n    PRIMARY KEY (book_id, author_id, role)\n);\n\n-- Physical copies. A book can have many copies; each copy is what\n-- actually gets loaned.\nCREATE TABLE copies (\n    copy_id        BIGSERIAL PRIMARY KEY,\n    book_id        BIGINT NOT NULL REFERENCES books(book_id) ON DELETE CASCADE,\n    barcode        VARCHAR(32) NOT NULL UNIQUE,\n    condition      TEXT NOT NULL DEFAULT 'good',\n    status         TEXT NOT NULL DEFAULT 'available'\n                   CHECK (status IN ('available','on_loan','on_hold','lost','retired')),\n    acquired_at    DATE NOT NULL DEFAULT CURRENT_DATE\n);\n\n-- ============================================================\n-- Patrons\n-- ============================================================\n\nCREATE TABLE patrons (\n    patron_id      BIGSERIAL PRIMARY KEY,\n    email          TEXT NOT NULL UNIQUE,\n    full_name      TEXT NOT NULL,\n    phone          TEXT,\n    joined_at      DATE NOT NULL DEFAULT CURRENT_DATE,\n    status         TEXT NOT NULL DEFAULT 'active'\n                   CHECK (status IN ('active','suspended','closed'))\n);\n\n-- ============================================================\n-- Loans\n-- ============================================================\n\nCREATE TABLE loans (\n    loan_id        BIGSERIAL PRIMARY KEY,\n    copy_id        BIGINT NOT NULL REFERENCES copies(copy_id),\n    patron_id      BIGINT NOT NULL REFERENCES patrons(patron_id),\n    loaned_at      TIMESTAMPTZ NOT NULL DEFAULT now(),\n    due_at         TIMESTAMPTZ NOT NULL,\n    returned_at    TIMESTAMPTZ,                 -- NULL while open\n    renewals       SMALLINT NOT NULL DEFAULT 0,\n    CHECK (due_at > loaned_at),\n    CHECK (returned_at IS NULL OR returned_at >= loaned_at)\n);\n\n-- A copy can only be on one open loan at a time.\nCREATE UNIQUE INDEX loans_one_open_per_copy\n    ON loans (copy_id)\n    WHERE returned_at IS NULL;\n\n-- ============================================================\n-- Holds (reservations)\n-- ============================================================\n\nCREATE TABLE holds (\n    hold_id        BIGSERIAL PRIMARY KEY,\n    book_id        BIGINT NOT NULL REFERENCES books(book_id),\n    patron_id      BIGINT NOT NULL REFERENCES patrons(patron_id),\n    placed_at      TIMESTAMPTZ NOT NULL DEFAULT now(),\n    expires_at     TIMESTAMPTZ,\n    status         TEXT NOT NULL DEFAULT 'pending'\n                   CHECK (status IN ('pending','ready','fulfilled','cancelled','expired')),\n    ready_copy_id  BIGINT REFERENCES copies(copy"
+ },
+ {
+  "prompt": "Write a short story about a lighthouse keeper who finds a radio.",
+  "usage": {
+   "prompt_tokens": 17,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.25,
+   "prompt_tokens_per_sec": 68.0,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 13.33,
+   "completion_tokens_per_sec": 60.03,
+   "total_tokens": 817,
+   "total_time": 13.58
+  },
+  "text": "Elias Thorne had kept the light on Carrick Point for thirty-seven years. He knew every groan of the old tower, every whisper of the wind through the salt-bleached beams. His world was a small, predictable one: the steady rhythm of the lamp, the smell of kerosene and damp wool, the endless grey of the sea.\n\nOne blustery November morning, a storm surge had clawed at the base of the cliffs, leaving behind a tangle of kelp and driftwood. Among the debris, something unnatural gleamed. It was a radio. Not a modern, plastic thing, but a heavy, olive-drab military set, its casing scratched and its dials stiff with salt. It looked like it had been at the bottom of the ocean for decades.\n\nElias hauled it up to his cramped quarters, a mix of curiosity and unease stirring in his chest. He cleaned the contacts, dried it by the stove, and, with a pair of pliers and a stubborn hope, managed to coax a faint crackle of static from its speaker. He spent the next week tinkering, turning dials, and adjusting a makeshift antenna he strung from the lantern room. Mostly, he got static, the hiss and pop of the empty airwaves.\n\nThen, one night, as he sat nursing a mug of tea, a voice cut through the noise. It was faint, tinny, and threaded with a strange, melodic distortion.\n\n\"...and the silver fish are dancing tonight, over the drowned valley. The moon is a cold coin in the sky...\"\n\nElias leaned in, his heart thumping. It wasn't a distress call, nor a weather report. It was a story. The voice spoke of a city beneath the waves, of a people who rode gentle currents and harvested pearls from the backs of sleeping whales. It was fantastical, beautiful, and utterly impossible.\n\nHe listened every night. The voice, which he came to think of as the \"Deep Speaker,\" told tales of a world without sun, lit by glowing corals and the luminescence of strange, angler-like creatures. It spoke of ancient wars fought with currents and song, and of a quiet, lonely king who lived in a palace of sunken ships.\n\nElias, a man of few words and fewer friends, found himself captivated. He began to talk back, pressing the transmit button and asking questions. \"Who are you?\" he'd ask. \"Where is this place?\"\n\nThe voice would only reply with more stories, or with a gentle, chiming laugh that sounded like bubbles rising through water. \"The drowned valley is everywhere the light does not reach,\" it said one night. \"And I am the memory of its people.\"\n\nElias realized the radio wasn't receiving a broadcast from some distant, hidden civilization. It was receiving a story that had been waiting, patient and silent, in the deep. The storm had simply delivered it to him.\n\nHe started writing the stories down in a logbook, his neat, cramped handwriting filling page after page. He no longer felt alone. The lighthouse, once a solitary beacon, now felt like a bridge between two worlds. The light warned ships away from the rocks, but the radio brought him tales from the depths.\n\nOne evening, the Deep Speaker's voice grew faint, fading into a whisper. \"The tide is turning,\" it said. \"The silver fish are sleeping. The memory is returning to the silence.\"\n\nElias pressed the transmit button one last time. \"Thank you,\" he said, his voice rough. \"I'll remember.\"\n\nThe next night, there was only static. The radio was silent. But Elias didn't feel a loss. He had a logbook full of impossible tales, and a new understanding of the vast, mysterious world that surrounded his small, sturdy tower. He stood at the window, looking out at the dark, rolling sea, and for the first"
+ },
+ {
+  "prompt": "Implement Dijkstra in Go with a binary heap and explain each step.",
+  "usage": {
+   "prompt_tokens": 18,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.27,
+   "prompt_tokens_per_sec": 66.67,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 17.26,
+   "completion_tokens_per_sec": 46.36,
+   "total_tokens": 818,
+   "total_time": 17.53
+  },
+  "text": "# Dijkstra's Algorithm in Go with a Binary Heap\n\n## Overview\n\nDijkstra's algorithm finds the shortest paths from a source vertex to all other vertices in a weighted graph with **non-negative edge weights**. Using a binary heap (min-heap) as a priority queue gives us **O((V + E) log V)** time complexity.\n\nThe key insight: instead of scanning all vertices to find the minimum-distance unvisited node (O(V\u00b2) with a simple array), we use a heap to extract the minimum in O(log V).\n\n---\n\n## Step-by-Step Explanation\n\n### Step 1: Data Structures\n\nWe need:\n- **Graph**: adjacency list representation \u2014 `map[int][]Edge` or slice of edges per vertex.\n- **Distances**: `dist[v]` = best known distance from source to `v`.\n- **Priority queue**: a min-heap of `(distance, vertex)` pairs.\n- **Visited set** (optional): to skip stale heap entries.\n\n### Step 2: Binary Heap Implementation\n\nGo's `container/heap` package requires implementing the `heap.Interface`:\n- `Len()`, `Less(i, j)`, `Swap(i, j)` \u2014 basic slice operations.\n- `Push(x)` and `Pop()` \u2014 to add/remove elements.\n\nWe define a `Item` struct with `vertex` and `dist`, and make `Less` compare by `dist` so the smallest distance is always at the root.\n\n### Step 3: Initialization\n\n- Set `dist[source] = 0`, all others to `+\u221e` (use `math.MaxInt` or a large constant).\n- Push `(0, source)` onto the heap.\n\n### Step 4: Main Loop\n\nWhile the heap is not empty:\n1. **Pop** the minimum-distance item `(d, u)`.\n2. **Skip stale entries**: if `d > dist[u]`, this entry is outdated (we already found a shorter path to `u`), so continue.\n3. **Relax edges**: for each neighbor `v` of `u` with edge weight `w`:\n   - If `dist[u] + w < dist[v]`, update `dist[v] = dist[u] + w` and push `(dist[v], v)` onto the heap.\n\n### Step 5: Why It Works\n\n- The heap always gives us the unvisited vertex with the smallest tentative distance.\n- Once popped with a non-stale distance, that distance is final (because all edge weights are non-negative, no future path can be shorter).\n- Relaxation pushes improved distances, and stale entries are filtered out on pop.\n\n---\n\n## Complete Implementation\n\n```go\npackage main\n\nimport (\n\t\"container/heap\"\n\t\"fmt\"\n\t\"math\"\n)\n\n// Edge represents a weighted connection to a neighbor.\ntype Edge struct {\n\tTo     int\n\tWeight int\n}\n\n// Item is an entry in the priority queue: (distance, vertex).\ntype Item struct {\n\tvertex int\n\tdist   int\n}\n\n// PriorityQueue implements heap.Interface as a min-heap by dist.\ntype PriorityQueue []Item\n\nfunc (pq PriorityQueue) Len() int            { return len(pq) }\nfunc (pq PriorityQueue) Less(i, j int) bool  { return pq[i].dist < pq[j].dist }\nfunc (pq PriorityQueue) Swap(i, j int)       { pq[i], pq[j] = pq[j], pq[i] }\n\nfunc (pq *PriorityQueue) Push(x interface{}) {\n\t*pq = append(*pq, x.(Item))\n}\n\nfunc (pq *PriorityQueue) Pop() interface{} {\n\told := *pq\n\tn := len(old)\n\titem := old[n-1]\n\t*pq = old[:n-1]\n\treturn item\n}\n\n// Dijkstra computes shortest"
+ },
+ {
+  "prompt": "Explain how TLS 1.3's handshake works to a junior engineer.",
+  "usage": {
+   "prompt_tokens": 20,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.31,
+   "prompt_tokens_per_sec": 64.52,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 13.97,
+   "completion_tokens_per_sec": 57.26,
+   "total_tokens": 820,
+   "total_time": 14.29
+  },
+  "text": "# TLS 1.3 Handshake Explained\n\nTLS 1.3 is the current version of the protocol that secures HTTPS connections. Its handshake is designed to be **fast (1 round-trip)** and **secure by default**. Let me walk you through it.\n\n## The Big Picture\n\nA TLS handshake does three things:\n1. **Authenticate** the server (and optionally the client)\n2. **Agree on cryptographic keys** (key exchange)\n3. **Verify integrity** of the handshake (so nobody tampered with it)\n\nTLS 1.3 does all of this in **one round trip** (vs. two in TLS 1.2), and encrypts most of the handshake itself.\n\n## The Players\n\n- **Client** \u2014 the browser/app initiating the connection\n- **Server** \u2014 the endpoint you're connecting to\n- **ClientHello / ServerHello** \u2014 the two main messages\n- **Key Share** \u2014 the actual cryptographic key material exchanged\n\n## Step-by-Step Flow\n\n### 1. Client \u2192 Server: `ClientHello`\n\nThe client sends:\n- **Supported cipher suites** (e.g., `TLS_AES_128_GCM_SHA256`)\n- **Supported TLS versions**\n- **A random nonce**\n- **Key share** \u2014 the client's ephemeral public key for the key exchange (e.g., an X25519 or P-256 public key)\n- **SNI** (Server Name Indication) \u2014 which hostname it wants\n\n**Key insight:** The client *guesses* which key exchange algorithm the server will pick and sends its public key immediately. This is what makes TLS 1.3 fast \u2014 no waiting for the server to tell it which algorithm to use.\n\n### 2. Server \u2192 Client: `ServerHello` + encrypted extensions + certificate + Finished\n\nThe server responds with everything in one flight:\n\n- **ServerHello** \u2014 chosen cipher suite, server's key share (its ephemeral public key), server random\n- **EncryptedExtensions** \u2014 additional parameters (now encrypted)\n- **Certificate** \u2014 server's certificate chain (encrypted)\n- **CertificateVerify** \u2014 signature proving the server owns the private key for the certificate (encrypted)\n- **Finished** \u2014 MAC over the entire handshake transcript (encrypted)\n\n**Key insight:** After `ServerHello`, both sides can compute the shared secret from the two key shares. Everything after `ServerHello` is encrypted with keys derived from that secret. So the certificate and signature are protected from eavesdroppers.\n\n### 3. Client \u2192 Server: `Finished`\n\nThe client sends its own `Finished` message (encrypted), MAC'ing the transcript from its side.\n\nAt this point, the handshake is complete and application data can flow.\n\n## The Key Exchange (the crypto core)\n\nTLS 1.3 uses **ephemeral Diffie-Hellman** (DHE) exclusively \u2014 no RSA key transport, no static DH. This gives **forward secrecy**: even if the server's long-term private key is later compromised, past sessions can't be decrypted.\n\nThe flow:\n1. Client generates ephemeral keypair, sends public key in `ClientHello`\n2. Server generates ephemeral keypair, sends public key in `ServerHello`\n3. Both compute `shared_secret = DH(client_priv, server_pub) = DH(server_priv, client_pub)`\n4. Both derive traffic keys via HKDF from `shared_secret` + transcript hash\n\nThe **transcript hash** is critical: it binds the keys to the exact handshake messages exchanged, preventing downgrade and tampering attacks.\n\n## Why It's Faster Than TLS 1.2\n\nTLS 1.2 needed **2 round trips**:\n1. ClientHello \u2192 ServerHello (negotiate cipher)\n2. Client"
+ }
+]

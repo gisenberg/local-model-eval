@@ -1,0 +1,50 @@
+{
+  "id": "cmpl-8b84bf25c5794a5a8b80b865af180799",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "eos_reason": "stop_token",
+      "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+      "message": {
+        "role": "assistant",
+        "content": "```python\nfrom typing import Optional\nimport re\nimport string\n\n\nclass StringProcessor:\n    \"\"\"A utility class for common string manipulation operations.\"\"\"\n\n    def reverse_words(self, s: str) -> str:\n        \"\"\"Reverse the order of words in a string, normalizing whitespace.\n\n        Multiple spaces between words are collapsed to a single space.\n        Leading and trailing whitespace is removed.\n\n        Args:\n            s: The input string.\n\n        Returns:\n            A string with words in reversed order.\n        \"\"\"\n        words = s.split()\n        return \" \".join(reversed(words))\n\n    def count_vowels(self, s: str) -> int:\n        \"\"\"Count the number of vowels (a, e, i, o, u) in a string.\n\n        Counting is case-insensitive.\n\n        Args:\n            s: The input string.\n\n        Returns:\n            The number of vowel characters found in the string.\n        \"\"\"\n        return sum(1 for ch in s.lower() if ch in \"aeiou\")\n\n    def is_palindrome(self, s: str) -> bool:\n        \"\"\"Check whether a string is a palindrome.\n\n        Ignores case, spaces, and punctuation. An empty or all-discarded\n        string is considered a palindrome.\n\n        Args:\n            s: The input string.\n\n        Returns:\n            True if the cleaned string reads the same forwards and backwards.\n        \"\"\"\n        cleaned = re.sub(r\"[^a-z0-9]\", \"\", s.lower())\n        return cleaned == cleaned[::-1]\n\n    def caesar_cipher(self, s: str, shift: int) -> str:\n        \"\"\"Apply a Caesar cipher shift to alphabetic characters in a string.\n\n        Only letters a-z and A-Z are shifted; all other characters are left\n        unchanged. Negative shifts are supported, and the shift wraps around\n        the alphabet.\n\n        Args:\n            s: The input string.\n            shift: The number of positions to shift each letter.\n\n        Returns:\n            The transformed string.\n        \"\"\"\n        result = []\n        shift %= 26\n        for ch in s:\n            if ch.islower() and ch in string.ascii_lowercase:\n                result.append(chr((ord(ch) - ord('a') + shift) % 26 + ord('a')))\n            elif ch.isupper() and ch in string.ascii_uppercase:\n                result.append(chr((ord(ch) - ord('A') + shift) % 26 + ord('A')))\n            else:\n                result.append(ch)\n        return \"\".join(result)\n\n    def most_common_word(self, s: str) -> Optional[str]:\n        \"\"\"Return the most frequently occurring word in a string.\n\n        Comparison is case-insensitive, and the returned word is in lowercase.\n        On ties, the word that appears first in the input is returned.\n        Returns None if the string contains no words.\n\n        Args:\n            s: The input string.\n\n        Returns:\n            The most common word (lowercased), or None if empty.\n        \"\"\"\n        words = re.findall(r\"[a-zA-Z]+\", s.lower())\n        if not words:\n            return None\n\n        counts: dict[str, int] = {}\n        order: list[str] = []\n        for w in words:\n            if w not in counts:\n                counts[w] = 0\n                order.append(w)\n            counts[w] += 1\n\n        # max by count; on tie, prefer earliest appearance\n        best = order[0]\n        for w in order[1:]:\n            if counts[w] > counts[best]:\n                best = w\n        return best\n```\n\nAnd the pytest tests:\n\n```python\nimport pytest\nfrom string_processor import StringProcessor\n\nsp = StringProcessor()\n\n\ndef test_reverse_words():\n    assert sp.reverse_words(\"  hello   world  \") == \"world hello\"\n    assert sp.reverse_words(\"one two three\") == \"three two one\"\n    assert sp.reverse_words(\"\") == \"\"\n    assert sp.reverse_words(\"   \") == \"\"\n\n\ndef test_count_vowels():\n    assert sp.count_vowels(\"Hello World\") == 3\n    assert sp.count_vowels(\"AEIOUaeiou\") == 10\n    assert sp.count_vowels(\"rhythm\") == 0\n    assert sp.count_vowels(\"\") == 0\n\n\ndef test_is_palindrome():\n    assert sp.is_palindrome(\"A man, a plan, a canal: Panama\") is True\n    assert sp.is_palindrome(\"race a car\") is False\n    assert sp.is_palindrome(\"No lemon, no melon\") is True\n    assert sp.is_palindrome(\"\") is True\n    assert sp.is_palindrome(\"!!!\") is True\n\n\ndef test_caesar_cipher():\n    assert sp.caesar_cipher(\"abc\", 1) == \"bcd\"\n    assert sp.caesar_cipher(\"abc\", -1) == \"zab\"\n    assert sp.caesar_cipher(\"Hello, World!\", 3) == \"Khoor, Zruog!\"\n    assert sp.caesar_cipher(\"XYZ\", 1) == \"YZA\"\n    assert sp.caesar_cipher(\"abc\", 26) == \"abc\"\n    assert sp.caesar_cipher(\"abc\", -26) == \"abc\"\n    assert sp.caesar_cipher(\"123 !@#\", 5) == \"123 !@#\"\n\n\ndef test_most_common_word():\n    assert sp.most_common_word(\"the cat the dog the bird\") == \"the\"\n    assert sp.most_common_word(\"Hello hello WORLD world\") == \"hello\"\n    assert sp.most_common_word(\"apple banana cherry\") == \"apple\"  # tie -> first\n    assert sp.most_common_word(\"\") is None\n    assert sp.most_common_word(\"   \") is None\n    assert sp.most_common_word(\"!! 123 !!\") is None\n```",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "tool_call_id": null
+      },
+      "logprobs": null
+    }
+  ],
+  "created": 1797409590,
+  "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 223,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_time": 0.69,
+    "prompt_tokens_per_sec": 323.19,
+    "completion_tokens": 1242,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "completion_time": 20.3,
+    "completion_tokens_per_sec": 61.18,
+    "total_tokens": 1465,
+    "total_time": 21.0
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 223,
+    "prompt_ms": 690.0,
+    "prompt_per_token_ms": 3.094170403587444,
+    "prompt_per_second": 323.18840579710144,
+    "predicted_n": 1242,
+    "predicted_ms": 20300.0,
+    "predicted_per_token_ms": 16.344605475040257,
+    "predicted_per_second": 61.18226600985222
+  }
+}

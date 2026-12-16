@@ -1,0 +1,128 @@
+[
+ {
+  "prompt": "Write a Rust LRU cache with generic keys and unit tests.",
+  "usage": {
+   "prompt_tokens": 17,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.25,
+   "prompt_tokens_per_sec": 68.0,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 17.13,
+   "completion_tokens_per_sec": 46.69,
+   "total_tokens": 817,
+   "total_time": 17.39
+  },
+  "text": "# LRU Cache in Rust\n\nHere's a complete implementation of a generic LRU (Least Recently Used) cache with unit tests.\n\n```rust\nuse std::collections::HashMap;\nuse std::hash::Hash;\n\n/// A fixed-capacity LRU cache with generic keys and values.\n///\n/// When the cache is full and a new entry is inserted, the least recently\n/// used entry is evicted. Accessing an entry (via `get` or `get_mut`) marks\n/// it as most recently used.\npub struct LruCache<K, V> {\n    capacity: usize,\n    map: HashMap<K, Entry<V>>,\n    /// Doubly-linked list of keys, ordered from least to most recently used.\n    /// We store keys in the list and look up values in `map`.\n    order: Vec<K>,\n}\n\nstruct Entry<V> {\n    value: V,\n}\n\nimpl<K: Eq + Hash + Clone, V> LruCache<K, V> {\n    /// Create a new cache with the given capacity.\n    ///\n    /// # Panics\n    /// Panics if `capacity` is zero.\n    pub fn new(capacity: usize) -> Self {\n        assert!(capacity > 0, \"capacity must be greater than zero\");\n        Self {\n            capacity,\n            map: HashMap::with_capacity(capacity),\n            order: Vec::with_capacity(capacity),\n        }\n    }\n\n    /// Number of entries currently in the cache.\n    pub fn len(&self) -> usize {\n        self.map.len()\n    }\n\n    /// Returns true if the cache is empty.\n    pub fn is_empty(&self) -> bool {\n        self.map.is_empty()\n    }\n\n    /// Maximum number of entries the cache can hold.\n    pub fn capacity(&self) -> usize {\n        self.capacity\n    }\n\n    /// Look up a key, marking it as most recently used.\n    pub fn get(&mut self, key: &K) -> Option<&V> {\n        if self.map.contains_key(key) {\n            self.touch(key);\n            Some(&self.map[key].value)\n        } else {\n            None\n        }\n    }\n\n    /// Look up a key mutably, marking it as most recently used.\n    pub fn get_mut(&mut self, key: &K) -> Option<&mut V> {\n        if self.map.contains_key(key) {\n            self.touch(key);\n            Some(&mut self.map.get_mut(key).unwrap().value)\n        } else {\n            None\n        }\n    }\n\n    /// Insert a key/value pair. If the key already exists, its value is\n    /// replaced and it becomes most recently used. If the cache is full,\n    /// the least recently used entry is evicted.\n    pub fn put(&mut self, key: K, value: V) {\n        if self.map.contains_key(&key) {\n            self.map.get_mut(&key).unwrap().value = value;\n            self.touch(&key);\n            return;\n        }\n\n        if self.map.len() == self.capacity {\n            // Evict the least recently used entry (front of `order`).\n            let lru_key = self.order.remove(0);\n            self.map.remove(&lru_key);\n        }\n\n        self.map.insert(key.clone(), Entry { value });\n        self.order.push(key);\n    }\n\n    /// Remove a key from the cache, returning its value if present.\n    pub fn remove(&mut self, key: &K) -> Option<V> {\n        let entry = self.map.remove(key)?;\n        if let Some(pos) = self.order.iter().position(|k| k == key) {\n            self.order.remove(pos);\n        }\n        Some(entry.value)\n    }\n\n    /// Returns true if the key is present (without updating recency).\n    pub fn contains_key(&self, key:"
+ },
+ {
+  "prompt": "Summarise the causes of the 1848 revolutions in Europe in about 500 words.",
+  "usage": {
+   "prompt_tokens": 22,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.29,
+   "prompt_tokens_per_sec": 75.86,
+   "completion_tokens": 619,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 10.39,
+   "completion_tokens_per_sec": 59.6,
+   "total_tokens": 641,
+   "total_time": 10.68
+  },
+  "text": "The revolutions of 1848, often called the \"Springtime of Peoples,\" erupted across much of Europe\u2014from France and the Italian states to the German lands, the Austrian Empire, and beyond\u2014in a remarkably coordinated wave. Historians generally point to a combination of long-term structural pressures and immediate triggers.\n\n**Economic and social strain.** The 1840s brought a serious economic downturn: poor harvests, food shortages, and rising prices hit peasants and urban workers hard, while industrialization and population growth created overcrowded cities and a restless, politicized working class. The potato blight and famine conditions added to rural distress. Economic hardship made grievances about poverty, taxation, and land tenure explosive.\n\n**Political discontent and the example of France.** Liberal and nationalist aspirations had been building for decades. The July Monarchy in France, led by Louis Philippe, was widely seen as corrupt and oligarchic; when the government banned a reform banquet in February 1848, protests escalated into revolution and the king abdicated. News of the French revolution spread rapidly by telegraph and print, emboldening reformers elsewhere and demonstrating that regimes could be toppled.\n\n**Nationalism.** In the multi-ethnic Austrian Empire, Hungarian, Czech, Italian, and other peoples demanded autonomy or independence. In the German states, liberals and nationalists pressed for unification and representative government. Italian patriots sought to expel Austrian influence and unify the peninsula. These nationalist demands clashed with the dynastic and imperial order, producing uprisings in Vienna, Budapest, Prague, Milan, and Berlin.\n\n**Liberal demands for constitutional government.** Across Europe, middle-class liberals demanded constitutions, parliaments, civil liberties, and an end to censorship and arbitrary rule. The February revolution in Paris and the March upheavals in Vienna and Berlin forced monarchs to grant concessions\u2014constitutions, reformed ministries, and elected assemblies\u2014though many of these gains proved fragile.\n\n**Peasant grievances.** In much of Central and Eastern Europe, peasants demanded the abolition of serfdom and feudal dues. Rural unrest, especially in the Austrian Empire and the German lands, added a powerful agrarian dimension to the upheaval.\n\n**Immediate triggers and contagion.** The February 1848 revolution in Paris acted as the spark. Within weeks, demonstrations and riots spread through the German and Italian states and the Habsburg lands. The rapid transmission of news, shared grievances, and the example of successful protest created a revolutionary momentum that crossed borders.\n\n**Weakness of the old order.** Conservative regimes were often divided, indecisive, or reliant on unpopular bureaucracies and armies whose loyalty wavered. Rulers made concessions to buy time, which encouraged further demands.\n\nYet the revolutions also lacked coordination and clear programs: liberals, nationalists, radicals, and peasants often pursued conflicting goals, and divisions among revolutionaries\u2014especially over nationalism and social reform\u2014helped conservatives recover. By 1849 most revolutions had been suppressed, but the upheavals permanently weakened the old order and set the stage for later unification and reform."
+ },
+ {
+  "prompt": "Design a PostgreSQL schema for a library with loans, holds and fines, and explain the indexes.",
+  "usage": {
+   "prompt_tokens": 23,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.27,
+   "prompt_tokens_per_sec": 85.19,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 15.19,
+   "completion_tokens_per_sec": 52.66,
+   "total_tokens": 823,
+   "total_time": 15.47
+  },
+  "text": "# Library Management Schema\n\nBelow is a PostgreSQL schema covering books, copies, patrons, loans, holds, and fines. I'll explain the design choices and the indexes that matter.\n\n## Schema\n\n```sql\n-- ============================================================\n-- Core catalog\n-- ============================================================\n\nCREATE TABLE authors (\n    id          BIGSERIAL PRIMARY KEY,\n    name        TEXT NOT NULL,\n    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n\nCREATE TABLE publishers (\n    id          BIGSERIAL PRIMARY KEY,\n    name        TEXT NOT NULL UNIQUE\n);\n\n-- A \"book\" is the abstract work (title/author/ISBN). A \"copy\" is a\n-- physical item that can actually be loaned.\nCREATE TABLE books (\n    id            BIGSERIAL PRIMARY KEY,\n    isbn          TEXT UNIQUE,                 -- nullable for pre-ISBN works\n    title         TEXT NOT NULL,\n    subtitle      TEXT,\n    publisher_id  BIGINT REFERENCES publishers(id),\n    published_on  DATE,\n    created_at    TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n\nCREATE TABLE book_authors (\n    book_id    BIGINT NOT NULL REFERENCES books(id) ON DELETE CASCADE,\n    author_id  BIGINT NOT NULL REFERENCES authors(id) ON DELETE CASCADE,\n    role       TEXT NOT NULL DEFAULT 'author', -- author, editor, translator\n    PRIMARY KEY (book_id, author_id, role)\n);\n\nCREATE TABLE copies (\n    id          BIGSERIAL PRIMARY KEY,\n    book_id     BIGINT NOT NULL REFERENCES books(id) ON DELETE RESTRICT,\n    barcode     TEXT NOT NULL UNIQUE,          -- physical label on the item\n    condition   TEXT NOT NULL DEFAULT 'good',\n    acquired_on DATE NOT NULL DEFAULT current_date,\n    retired_on  DATE,                          -- NULL = still in circulation\n    CHECK (retired_on IS NULL OR retired_on >= acquired_on)\n);\n\n-- ============================================================\n-- Patrons\n-- ============================================================\n\nCREATE TABLE patrons (\n    id            BIGSERIAL PRIMARY KEY,\n    library_card  TEXT NOT NULL UNIQUE,\n    full_name     TEXT NOT NULL,\n    email         TEXT UNIQUE,\n    phone         TEXT,\n    status        TEXT NOT NULL DEFAULT 'active'\n                  CHECK (status IN ('active','suspended','closed')),\n    joined_on     DATE NOT NULL DEFAULT current_date\n);\n\n-- ============================================================\n-- Loans\n-- ============================================================\n\nCREATE TABLE loans (\n    id            BIGSERIAL PRIMARY KEY,\n    copy_id       BIGINT NOT NULL REFERENCES copies(id) ON DELETE RESTRICT,\n    patron_id     BIGINT NOT NULL REFERENCES patrons(id) ON DELETE RESTRICT,\n    loaned_at     TIMESTAMPTZ NOT NULL DEFAULT now(),\n    due_at        TIMESTAMPTZ NOT NULL,\n    returned_at   TIMESTAMPTZ,                 -- NULL = still out\n    renewed_count INT NOT NULL DEFAULT 0,\n    CHECK (due_at > loaned_at),\n    CHECK (returned_at IS NULL OR returned_at >= loaned_at)\n);\n\n-- A copy can only be on one open loan at a time.\nCREATE UNIQUE INDEX loans_one_open_per_copy\n    ON loans (copy_id)\n    WHERE returned_at IS NULL;\n\n-- ============================================================\n-- Holds (reservations)\n-- ============================================================\n\nCREATE TABLE holds (\n    id            BIGSERIAL PRIMARY KEY,\n    book_id       BIGINT NOT NULL REFERENCES books(id) ON DELETE CASCADE,\n    patron_id     BIGINT NOT NULL REFERENCES patrons(id) ON DELETE CASCADE,\n    placed_at     TIMESTAMPTZ NOT NULL DEFAULT now(),\n    expires_at    TIMESTAMPTZ,\n    status        TEXT NOT NULL DEFAULT 'pending'\n                  CHECK (status IN ('pending','ready','fulfilled','cancelled','expired')),\n    ready_copy_id BIGINT REFERENCES copies(id),  -- set when"
+ },
+ {
+  "prompt": "Write a short story about a lighthouse keeper who finds a radio.",
+  "usage": {
+   "prompt_tokens": 17,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.21,
+   "prompt_tokens_per_sec": 80.95,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 12.9,
+   "completion_tokens_per_sec": 62.0,
+   "total_tokens": 817,
+   "total_time": 13.12
+  },
+  "text": "Elias Thorne had kept the light on Carrick Point for thirty-seven years. He knew every groan of the old tower, every whisper of the wind through the salt-crusted eaves. He knew the precise shade of grey the sea turned before a storm, and the way the gulls would vanish from the sky a full hour before the first squall hit. His world was a small, predictable one, a circle of stone and sea and the steady, rhythmic sweep of the beam.\n\nSo when the radio washed ashore, it was a profound disturbance.\n\nIt was a Tuesday, a day of flat, pewter-coloured sea and a sky the colour of old linen. Elias was walking the high-tide line, a habit born of decades of solitude, when he saw it nestled between a jagged rock and a tangle of kelp. It was a rectangular box of dark, oiled wood, with brass fittings and a large, circular dial. It looked old, but not ancient. More like something from a grandfather\u2019s attic, a relic of a time when things were built to last.\n\nHe carried it back to his cottage, his heart thumping with a strange, unfamiliar excitement. He set it on his kitchen table, wiping the sand and salt from its surface with a damp cloth. There was a single, brass-rimmed knob on the front, and a small, grille-covered speaker. No wires, no plug, no obvious power source. It was self-contained, a mystery.\n\nHe turned the knob. It moved with a satisfying, heavy click. A low hum filled the room, a sound like a distant swarm of bees. Elias leaned in, his ear close to the speaker. The hum was static, a hiss of white noise. He turned the dial again, slowly, carefully, scanning through the invisible frequencies.\n\nNothing. Just the endless, empty hiss.\n\nHe tried for days. Each evening, after he\u2019d lit the lamp and watched the beam begin its lonely patrol across the water, he would sit with the radio. He\u2019d turn the dial, hoping for a voice, a snippet of music, a news report from a world he felt increasingly disconnected from. But there was only the static. It was a maddening, taunting sound. It was the sound of silence itself, amplified.\n\nHe began to feel a peculiar kind of loneliness, a loneliness that was different from his usual, comfortable solitude. The radio was a promise of connection, a promise it couldn't keep. It sat on his table, a silent, mocking presence.\n\nOne stormy night, the wind howled around the tower like a wounded animal. Rain lashed against the windows, and the sea was a churning, black cauldron. Elias, unable to sleep, sat by the radio, his fingers tracing the smooth wood. He turned the knob, not really expecting anything, just going through the motions.\n\nThe static hissed. He turned it again. And then, a crackle. A sharp, distinct pop, like a snapping twig. He froze. He turned the dial back, a fraction of an inch.\n\nThe static was still there, but it was different. It was thinner, more fragile. And then, cutting through it, a voice.\n\nIt was faint, tinny, and distorted by a sea of interference, but it was unmistakably a voice. A man\u2019s voice, speaking in a low, urgent tone.\n\n\u201c\u2026the light\u2026 must be kept\u2026 the light\u2026 is the only\u2026 way\u2026\u201d\n\nElias\u2019s heart hammered against his ribs. He pressed his ear to the speaker, straining to hear. The voice was like a ghost, a whisper from the ether.\n\n\u201c\u2026they are coming\u2026 from the dark\u2026 the light\u2026 keep the light\u2026\u201d\n\nThe voice faded, swallowed by a sudden, violent burst of static. Elias sat back, his mind racing. Who was this? A ship in"
+ },
+ {
+  "prompt": "Implement Dijkstra in Go with a binary heap and explain each step.",
+  "usage": {
+   "prompt_tokens": 18,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.24,
+   "prompt_tokens_per_sec": 75.0,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 14.83,
+   "completion_tokens_per_sec": 53.93,
+   "total_tokens": 818,
+   "total_time": 15.08
+  },
+  "text": "# Dijkstra's Algorithm in Go with a Binary Heap\n\nBelow is a complete, idiomatic implementation with a custom binary heap, followed by a step-by-step explanation.\n\n## Full Implementation\n\n```go\npackage main\n\nimport (\n\t\"container/heap\"\n\t\"fmt\"\n\t\"math\"\n)\n\n// ---------- Graph representation ----------\n\ntype Edge struct {\n\tTo     int\n\tWeight int\n}\n\ntype Graph struct {\n\tadj [][]Edge // adj[u] = list of edges from u\n}\n\nfunc NewGraph(n int) *Graph {\n\treturn &Graph{adj: make([][]Edge, n)}\n}\n\nfunc (g *Graph) AddEdge(u, v, w int) {\n\tg.adj[u] = append(g.adj[u], Edge{To: v, Weight: w})\n\tg.adj[v] = append(g.adj[v], Edge{To: u, Weight: w}) // undirected\n}\n\n// ---------- Binary heap of (node, dist) pairs ----------\n\ntype Item struct {\n\tNode int\n\tDist int\n}\n\n// minHeap implements heap.Interface for a min-heap of Items.\ntype minHeap []Item\n\nfunc (h minHeap) Len() int           { return len(h) }\nfunc (h minHeap) Less(i, j int) bool { return h[i].Dist < h[j].Dist }\nfunc (h minHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\n\nfunc (h *minHeap) Push(x any) {\n\t*h = append(*h, x.(Item))\n}\n\nfunc (h *minHeap) Pop() any {\n\told := *h\n\tn := len(old)\n\titem := old[n-1]\n\t*h = old[:n-1]\n\treturn item\n}\n\n// ---------- Dijkstra ----------\n\nfunc Dijkstra(g *Graph, src int) ([]int, []int) {\n\tn := len(g.adj)\n\tdist := make([]int, n)\n\tprev := make([]int, n)\n\tfor i := range dist {\n\t\tdist[i] = math.MaxInt\n\t\tprev[i] = -1\n\t}\n\tdist[src] = 0\n\n\th := &minHeap{}\n\theap.Init(h)\n\theap.Push(h, Item{Node: src, Dist: 0})\n\n\tfor h.Len() > 0 {\n\t\tcur := heap.Pop(h).(Item)\n\t\tu := cur.Node\n\n\t\t// Lazy deletion: skip stale entries\n\t\tif cur.Dist > dist[u] {\n\t\t\tcontinue\n\t\t}\n\n\t\tfor _, e := range g.adj[u] {\n\t\t\tnd := dist[u] + e.Weight\n\t\t\tif nd < dist[e.To] {\n\t\t\t\tdist[e.To] = nd\n\t\t\t\tprev[e.To] = u\n\t\t\t\theap.Push(h, Item{Node: e.To, Dist: nd})\n\t\t\t}\n\t\t}\n\t}\n\treturn dist, prev\n}\n\n// ---------- Demo ----------\n\nfunc main() {\n\tg := NewGraph(6)\n\tg.AddEdge(0, 1, 7)\n\tg.AddEdge(0, 2, 9)\n\tg.AddEdge(0, 5, 14)\n\tg.AddEdge(1, 2, 10)\n\tg.AddEdge(1, 3, 15)\n\tg.AddEdge(2, 3, 11)\n\tg.AddEdge(2, 5, 2)\n\tg.AddEdge(3, 4, 6)\n\tg.AddEdge(4, 5, 9)\n\n\tdist, prev := Dijkstra(g, 0)\n\tfor i := range dist {\n\t\tfmt.Printf(\"node %d: dist=%d prev=%d\\n\", i, dist[i], prev[i])\n\t}\n}\n```\n\n## Step"
+ },
+ {
+  "prompt": "Explain how TLS 1.3's handshake works to a junior engineer.",
+  "usage": {
+   "prompt_tokens": 20,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "prompt_time": 0.29,
+   "prompt_tokens_per_sec": 68.97,
+   "completion_tokens": 800,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   },
+   "completion_time": 17.98,
+   "completion_tokens_per_sec": 44.48,
+   "total_tokens": 820,
+   "total_time": 18.28
+  },
+  "text": "# TLS 1.3 Handshake Explained\n\nTLS 1.3 is the current version of the protocol that secures HTTPS connections. Its handshake is designed to be **fast (1 round-trip)** and **secure by default**. Let me walk you through it.\n\n## The Big Picture\n\nA TLS handshake does three things:\n1. **Authenticate** the server (and optionally the client)\n2. **Agree on cryptographic keys** (key exchange)\n3. **Verify integrity** of the handshake (so nobody tampered with it)\n\nTLS 1.3 does all of this in **one round trip** (vs. two in TLS 1.2), and encrypts most of the handshake itself.\n\n## The Players\n\n- **Client** \u2014 the browser/app initiating the connection\n- **Server** \u2014 the endpoint you're connecting to\n- **ClientHello / ServerHello** \u2014 the two main messages\n- **Key Share** \u2014 the actual cryptographic key material exchanged\n\n## Step-by-Step Flow\n\n### 1. Client \u2192 Server: `ClientHello`\n\nThe client sends:\n- **Supported cipher suites** (e.g., `TLS_AES_128_GCM_SHA256`)\n- **Supported TLS versions**\n- **A random nonce**\n- **Key share** \u2014 the client's ephemeral public key for the key exchange (e.g., an X25519 or P-256 public key)\n- **SNI** (Server Name Indication) \u2014 which hostname it wants\n\n**Key insight:** The client *guesses* which key exchange algorithm the server will pick and sends its public key immediately. This is what makes TLS 1.3 fast \u2014 no waiting for the server to tell it which algorithm to use.\n\n### 2. Server \u2192 Client: `ServerHello` + encrypted extensions + certificate + Finished\n\nThe server responds with everything in one flight:\n\n- **ServerHello** \u2014 chosen cipher suite, server's key share (its ephemeral public key), server random\n- **EncryptedExtensions** \u2014 additional parameters (now encrypted)\n- **Certificate** \u2014 server's certificate chain (encrypted)\n- **CertificateVerify** \u2014 signature proving the server owns the private key for the certificate (encrypted)\n- **Finished** \u2014 MAC over the entire handshake transcript (encrypted)\n\n**Key insight:** After `ServerHello`, both sides can compute the shared secret from the two key shares. Everything after `ServerHello` is encrypted with keys derived from that secret. So the certificate and signature are protected from eavesdroppers.\n\n### 3. Client \u2192 Server: `Finished`\n\nThe client sends its own `Finished` message (encrypted), MAC'ing the transcript. Now both sides have verified each other's view of the handshake.\n\n**Total: 1 round trip.** The client can start sending application data immediately after its `Finished`.\n\n## The Key Exchange (the crypto core)\n\nTLS 1.3 uses **ephemeral Diffie-Hellman** (DHE) exclusively \u2014 no RSA key transport, no static DH. This gives **forward secrecy**: even if the server's long-term private key is later stolen, past sessions can't be decrypted.\n\nThe flow:\n1. Client generates ephemeral keypair, sends public key in `ClientHello`\n2. Server generates ephemeral keypair, sends public key in `ServerHello`\n3. Both compute `shared_secret = DH(client_priv, server_pub) = DH(server_priv, client_pub)`\n4. Both derive traffic keys via HKDF from `shared_secret` + transcript hash\n\nThe **transcript hash** is critical: it binds the keys to the exact handshake messages, so an attacker can't splice messages from different sessions.\n\n## Why It's Secure by Default\n\nTLS 1.3 **removed** a lot of"
+ }
+]

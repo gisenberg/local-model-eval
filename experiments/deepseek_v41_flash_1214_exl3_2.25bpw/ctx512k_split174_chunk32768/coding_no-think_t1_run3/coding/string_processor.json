@@ -1,0 +1,50 @@
+{
+  "id": "cmpl-02ef7b86756946918e9c3e360542b5c2",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "eos_reason": "stop_token",
+      "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+      "message": {
+        "role": "assistant",
+        "content": "```python\nfrom typing import Optional\nimport re\n\n\nclass StringProcessor:\n    \"\"\"A collection of string manipulation utilities.\"\"\"\n\n    def reverse_words(self, s: str) -> str:\n        \"\"\"Reverse the order of words in a string, collapsing whitespace.\"\"\"\n        return \" \".join(s.split()[::-1])\n\n    def count_vowels(self, s: str) -> int:\n        \"\"\"Count vowels (a, e, i, o, u) in a string, case-insensitive.\"\"\"\n        return sum(1 for ch in s.lower() if ch in \"aeiou\")\n\n    def is_palindrome(self, s: str) -> bool:\n        \"\"\"Check if a string is a palindrome, ignoring case, spaces, and punctuation.\"\"\"\n        cleaned = re.sub(r\"[^a-zA-Z0-9]\", \"\", s).lower()\n        return cleaned == cleaned[::-1]\n\n    def caesar_cipher(self, s: str, shift: int) -> str:\n        \"\"\"Apply a Caesar cipher shift to alphabetic characters, leaving others unchanged.\"\"\"\n        shift %= 26  # normalize negative/large shifts\n        result = []\n        for ch in s:\n            if \"a\" <= ch <= \"z\":\n                result.append(chr((ord(ch) - ord(\"a\") + shift) % 26 + ord(\"a\")))\n            elif \"A\" <= ch <= \"Z\":\n                result.append(chr((ord(ch) - ord(\"A\") + shift) % 26 + ord(\"A\")))\n            else:\n                result.append(ch)\n        return \"\".join(result)\n\n    def most_common_word(self, s: str) -> Optional[str]:\n        \"\"\"Return the most frequently occurring word (case-insensitive).\n\n        On ties, the word that appears first wins. Returns None for empty strings.\n        \"\"\"\n        words = s.lower().split()\n        if not words:\n            return None\n\n        counts: dict[str, int] = {}\n        first_index: dict[str, int] = {}\n        for i, w in enumerate(words):\n            counts[w] = counts.get(w, 0) + 1\n            if w not in first_index:\n                first_index[w] = i\n\n        # Sort by count desc, then by first appearance asc\n        best = min(counts, key=lambda w: (-counts[w], first_index[w]))\n        return best\n```\n\nNow let me write the pytest tests:\n\n```python\nimport pytest\nfrom string_processor import StringProcessor\n\n\n@pytest.fixture\ndef sp():\n    return StringProcessor()\n\n\ndef test_reverse_words(sp):\n    assert sp.reverse_words(\"hello world\") == \"world hello\"\n    assert sp.reverse_words(\"  one   two three  \") == \"three two one\"\n    assert sp.reverse_words(\"single\") == \"single\"\n    assert sp.reverse_words(\"\") == \"\"\n    assert sp.reverse_words(\"   \") == \"\"\n\n\ndef test_count_vowels(sp):\n    assert sp.count_vowels(\"hello\") == 2\n    assert sp.count_vowels(\"AEIOU\") == 5\n    assert sp.count_vowels(\"xyz\") == 0\n    assert sp.count_vowels(\"\") == 0\n    assert sp.count_vowels(\"Programming is FUN\") == 5\n\n\ndef test_is_palindrome(sp):\n    assert sp.is_palindrome(\"racecar\") is True\n    assert sp.is_palindrome(\"A man, a plan, a canal: Panama\") is True\n    assert sp.is_palindrome(\"Hello\") is False\n    assert sp.is_palindrome(\"\") is True\n    assert sp.is_palindrome(\"No 'x' in Nixon\") is True\n\n\ndef test_caesar_cipher(sp):\n    assert sp.caesar_cipher(\"abc\", 1) == \"bcd\"\n    assert sp.caesar_cipher(\"XYZ\", 3) == \"ABC\"\n    assert sp.caesar_cipher(\"Hello, World!\", 5) == \"Mjqqt, Btwqi!\"\n    assert sp.caesar_cipher(\"abc\", -1) == \"zab\"\n    assert sp.caesar_cipher(\"abc\", 26) == \"abc\"\n    assert sp.caesar_cipher(\"abc\", -26) == \"abc\"\n    assert sp.caesar_cipher(\"mixed-123\", 2) == \"okzif-123\"\n\n\ndef test_most_common_word(sp):\n    assert sp.most_common_word(\"the cat the dog the\") == \"the\"\n    # Tie: \"apple\" appears 2 times, \"banana\" appears 2 times \u2014 \"apple\" first\n    assert sp.most_common_word(\"apple banana apple banana\") == \"apple\"\n    assert sp.most_common_word(\"Hello hello WORLD world hello\") == \"hello\"\n    assert sp.most_common_word(\"single\") == \"single\"\n    assert sp.most_common_word(\"\") is None\n    assert sp.most_common_word(\"   \") is None\n```\n\n**Notes on edge cases handled in `most_common_word`:**\n- On ties, we use `min` with a tuple key `(-count, first_index)`: higher counts sort earlier, and among equal counts lower first-index sorts earlier \u2014 so the earliest-appearing word wins.\n- Empty strings and whitespace-only strings return `None` since `split()` yields an empty list.\n\n**Notes on `caesar_cipher`:**\n- Using `shift %= 26` handles both negative shifts and shifts larger than 26 cleanly. In Python, `%` with negative dividends yields a non-negative result (e.g., `-1 % 26 == 25`), which correctly maps `\"abc\"` shifted by `-1` to `\"zab\"`.\n\n**Notes on `is_palindrome`:**\n- The regex `[^a-zA-Z0-9]` removes all non-alphanumeric characters (spaces, punctuation, etc.) before comparing forward vs. reversed.",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "tool_call_id": null
+      },
+      "logprobs": null
+    }
+  ],
+  "created": 1797409711,
+  "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 223,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_time": 0.63,
+    "prompt_tokens_per_sec": 353.97,
+    "completion_tokens": 1248,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "completion_time": 18.89,
+    "completion_tokens_per_sec": 66.06,
+    "total_tokens": 1471,
+    "total_time": 19.53
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 223,
+    "prompt_ms": 630.0,
+    "prompt_per_token_ms": 2.8251121076233185,
+    "prompt_per_second": 353.968253968254,
+    "predicted_n": 1248,
+    "predicted_ms": 18890.0,
+    "predicted_per_token_ms": 15.136217948717949,
+    "predicted_per_second": 66.06670195870831
+  }
+}

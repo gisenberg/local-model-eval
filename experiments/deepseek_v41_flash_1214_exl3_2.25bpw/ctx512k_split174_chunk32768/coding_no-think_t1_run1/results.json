@@ -1,0 +1,133 @@
+{
+  "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+  "mode": "no-think",
+  "template_kwargs": {
+    "enable_thinking": false,
+    "drop_thinking": false,
+    "reasoning_effort": "low"
+  },
+  "base_url": "http://127.0.0.1:8091/v1",
+  "coding_temperature": 1.0,
+  "vram_before_mb": 96652,
+  "throughput": {
+    "prompt": "Write a Python function to compute the factorial of n recursively. Include type hints, a docstring, and one pytest test.",
+    "max_tokens": 16,
+    "warmups": [],
+    "runs": [
+      {
+        "ttft_s": 0.3824,
+        "decode_s": 0.2245,
+        "decode_tps": 66.81,
+        "completion_tokens": 16,
+        "content_events": 16,
+        "elapsed_s": 0.6071,
+        "usage": {
+          "prompt_tokens": 29,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_time": 0.31,
+          "prompt_tokens_per_sec": 93.55,
+          "completion_tokens": 16,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "completion_time": 0.27,
+          "completion_tokens_per_sec": 58.84,
+          "total_tokens": 45,
+          "total_time": 0.59
+        }
+      }
+    ],
+    "ttft_mean_s": 0.3824,
+    "ttft_median_s": 0.3824,
+    "decode_mean_tps": 66.81,
+    "decode_median_tps": 66.81
+  },
+  "vram_after_throughput_mb": 96658,
+  "coding": {
+    "total_passed": 21,
+    "total_expected": 22,
+    "total_score": "21/22",
+    "benchmarks": {
+      "string_processor": {
+        "passed": 4,
+        "failed": 1,
+        "errors": 0,
+        "total": 5,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/gisenberg/git/gisenberg/local-model-eval/.venv-bench/bin/python\ncachedir: .pytest_cache\nrootdir: /tmp/tmp_8qknd1r\ncollecting ... collected 5 items\n\ntest_string_processor.py::test_reverse_words FAILED                      [ 20%]\ntest_string_processor.py::test_count_vowels PASSED                       [ 40%]\ntest_string_processor.py::test_is_palindrome PASSED                      [ 60%]\ntest_string_processor.py::test_caesar_cipher PASSED                      [ 80%]\ntest_string_processor.py::test_most_common_word PASSED                   [100%]\n\n=================================== FAILURES ===================================\n______________________________ test_reverse_words ______________________________\n\nsp = <string_processor.StringProcessor object at 0x7225e5a50a10>\n\n    def test_reverse_words(sp):\n>       assert sp.reverse_words(\"  hello   world  foo \") == \"foo world hello\"\nE       AssertionError: assert 'hello world foo' == 'foo world hello'\nE         \nE         - foo world hello\nE         + hello world foo\n\ntest_string_processor.py:11: AssertionError\n=========================== short test summary info ============================\nFAILED test_string_processor.py::test_reverse_words - AssertionError: assert ...\n========================= 1 failed, 4 passed in 0.01s ==========================\n",
+        "n_code_blocks": 3,
+        "response_len": 4187,
+        "expected": 5,
+        "raw_passed": 4,
+        "scored_passed": 4,
+        "test_count_matches_expected": true,
+        "elapsed_s": 16.73,
+        "completion_tokens": 1077,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "expression_evaluator": {
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "total": 5,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/gisenberg/git/gisenberg/local-model-eval/.venv-bench/bin/python\ncachedir: .pytest_cache\nrootdir: /tmp/tmpp64qcxwy\ncollecting ... collected 5 items\n\ntest_expression_evaluator.py::test_basic_arithmetic PASSED               [ 20%]\ntest_expression_evaluator.py::test_precedence PASSED                     [ 40%]\ntest_expression_evaluator.py::test_parentheses PASSED                    [ 60%]\ntest_expression_evaluator.py::test_unary_minus PASSED                    [ 80%]\ntest_expression_evaluator.py::test_error_cases PASSED                    [100%]\n\n============================== 5 passed in 0.01s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 10483,
+        "expected": 5,
+        "raw_passed": 5,
+        "scored_passed": 5,
+        "test_count_matches_expected": true,
+        "elapsed_s": 37.84,
+        "completion_tokens": 2532,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "astar_pathfinding": {
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "total": 6,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/gisenberg/git/gisenberg/local-model-eval/.venv-bench/bin/python\ncachedir: .pytest_cache\nrootdir: /tmp/tmpyfmirv26\ncollecting ... collected 6 items\n\ntest_astar.py::test_simple_path_uniform_grid PASSED                      [ 16%]\ntest_astar.py::test_path_around_obstacles PASSED                         [ 33%]\ntest_astar.py::test_weighted_grid_prefers_low_cost PASSED                [ 50%]\ntest_astar.py::test_no_path_exists PASSED                                [ 66%]\ntest_astar.py::test_start_equals_end PASSED                              [ 83%]\ntest_astar.py::test_invalid_coordinates PASSED                           [100%]\n\n============================== 6 passed in 0.01s ===============================\n",
+        "n_code_blocks": 3,
+        "response_len": 8865,
+        "expected": 6,
+        "raw_passed": 6,
+        "scored_passed": 6,
+        "test_count_matches_expected": true,
+        "elapsed_s": 38.63,
+        "completion_tokens": 2593,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      },
+      "lru_cache_ttl": {
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "total": 6,
+        "status": "ok",
+        "single_file": false,
+        "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/gisenberg/git/gisenberg/local-model-eval/.venv-bench/bin/python\ncachedir: .pytest_cache\nrootdir: /tmp/tmp9ooq1rgx\ncollecting ... collected 6 items\n\ntest_lru_cache.py::test_basic_get_put PASSED                             [ 16%]\ntest_lru_cache.py::test_capacity_eviction_lru_order PASSED               [ 33%]\ntest_lru_cache.py::test_ttl_expiry PASSED                                [ 50%]\ntest_lru_cache.py::test_custom_per_key_ttl PASSED                        [ 66%]\ntest_lru_cache.py::test_delete PASSED                                    [ 83%]\ntest_lru_cache.py::test_size_with_mixed_expired_and_valid PASSED         [100%]\n\n============================== 6 passed in 0.03s ===============================\n",
+        "n_code_blocks": 2,
+        "response_len": 10340,
+        "expected": 6,
+        "raw_passed": 6,
+        "scored_passed": 6,
+        "test_count_matches_expected": true,
+        "elapsed_s": 45.22,
+        "completion_tokens": 2827,
+        "finish_reason": "stop",
+        "reasoning_chars": 0
+      }
+    }
+  },
+  "vram_after_coding_mb": 96660
+}

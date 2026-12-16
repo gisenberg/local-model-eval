@@ -1,0 +1,50 @@
+{
+  "id": "cmpl-c1657d3051944255915bf9d41a49646d",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "eos_reason": "stop_token",
+      "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+      "message": {
+        "role": "assistant",
+        "content": "```python\nfrom typing import Optional\nimport re\nimport string\n\n\nclass StringProcessor:\n    \"\"\"A utility class for common string processing operations.\"\"\"\n\n    def reverse_words(self, s: str) -> str:\n        \"\"\"Reverse the order of words in a string.\n\n        Multiple spaces between words are collapsed to a single space,\n        and leading/trailing spaces are removed.\n        \"\"\"\n        return \" \".join(s.split()[::-1])\n\n    def count_vowels(self, s: str) -> int:\n        \"\"\"Count vowels (a, e, i, o, u) in the string, case-insensitive.\"\"\"\n        return sum(1 for ch in s.lower() if ch in \"aeiou\")\n\n    def is_palindrome(self, s: str) -> bool:\n        \"\"\"Check if the string is a palindrome, ignoring case, spaces, and punctuation.\"\"\"\n        cleaned = re.sub(r\"[^a-zA-Z0-9]\", \"\", s).lower()\n        return cleaned == cleaned[::-1]\n\n    def caesar_cipher(self, s: str, shift: int) -> str:\n        \"\"\"Apply a Caesar cipher with the given shift to a-z and A-Z only.\n\n        Other characters are left unchanged. Negative shifts are supported.\n        \"\"\"\n        result = []\n        for ch in s:\n            if ch.islower():\n                result.append(chr((ord(ch) - ord(\"a\") + shift) % 26 + ord(\"a\")))\n            elif ch.isupper():\n                result.append(chr((ord(ch) - ord(\"A\") + shift) % 26 + ord(\"A\")))\n            else:\n                result.append(ch)\n        return \"\".join(result)\n\n    def most_common_word(self, s: str) -> Optional[str]:\n        \"\"\"Return the most frequently occurring word (case-insensitive).\n\n        If there is a tie, return the word that appears first.\n        Returns None for empty strings.\n        \"\"\"\n        words = s.lower().split()\n        if not words:\n            return None\n        counts: dict[str, int] = {}\n        for w in words:\n            counts[w] = counts.get(w, 0) + 1\n        # max count, then pick the first word achieving it\n        max_count = max(counts.values())\n        for w in words:\n            if counts[w] == max_count:\n                return w\n        return None\n```\n\n```python\nimport pytest\nfrom string_processor import StringProcessor\n\n\n@pytest.fixture\ndef sp():\n    return StringProcessor()\n\n\ndef test_reverse_words(sp):\n    assert sp.reverse_words(\"  hello   world  \") == \"world hello\"\n    assert sp.reverse_words(\"one two three\") == \"three two one\"\n    assert sp.reverse_words(\"\") == \"\"\n    assert sp.reverse_words(\"   \") == \"\"\n\n\ndef test_count_vowels(sp):\n    assert sp.count_vowels(\"Hello World\") == 3\n    assert sp.count_vowels(\"AEIOUaeiou\") == 10\n    assert sp.count_vowels(\"rhythm\") == 0\n    assert sp.count_vowels(\"\") == 0\n\n\ndef test_is_palindrome(sp):\n    assert sp.is_palindrome(\"A man, a plan, a canal: Panama\") is True\n    assert sp.is_palindrome(\"race a car\") is False\n    assert sp.is_palindrome(\"\") is True\n    assert sp.is_palindrome(\"No 'x' in Nixon\") is True\n\n\ndef test_caesar_cipher(sp):\n    assert sp.caesar_cipher(\"abc\", 1) == \"bcd\"\n    assert sp.caesar_cipher(\"XYZ\", 3) == \"ABC\"\n    assert sp.caesar_cipher(\"Hello, World!\", 5) == \"Mjqqt, Btwqi!\"\n    assert sp.caesar_cipher(\"abc\", -1) == \"zab\"\n    assert sp.caesar_cipher(\"abc\", 26) == \"abc\"\n\n\ndef test_most_common_word(sp):\n    assert sp.most_common_word(\"the cat the dog the\") == \"the\"\n    assert sp.most_common_word(\"Apple apple Banana\") == \"apple\"\n    assert sp.most_common_word(\"a b b a\") == \"a\"  # tie -> first appearing\n    assert sp.most_common_word(\"\") is None\n    assert sp.most_common_word(\"   \") is None\n```\n\nNotes on the tests:\n\n- `test_reverse_words` covers multiple spaces, leading/trailing spaces, and empty input.\n- `test_count_vowels` covers mixed case, all vowels, no vowels, and empty input.\n- `test_is_palindrome` covers punctuation/case/space stripping and empty input.\n- `test_caesar_cipher` covers positive, negative, wrap-around (26), and non-letter preservation.\n- `test_most_common_word` covers frequency, case-insensitivity, tie-breaking by first appearance, and empty input.",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "tool_call_id": null
+      },
+      "logprobs": null
+    }
+  ],
+  "created": 1797406696,
+  "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 223,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_time": 0.63,
+    "prompt_tokens_per_sec": 353.97,
+    "completion_tokens": 1037,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "completion_time": 17.78,
+    "completion_tokens_per_sec": 58.33,
+    "total_tokens": 1260,
+    "total_time": 18.41
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 223,
+    "prompt_ms": 630.0,
+    "prompt_per_token_ms": 2.8251121076233185,
+    "prompt_per_second": 353.968253968254,
+    "predicted_n": 1037,
+    "predicted_ms": 17780.0,
+    "predicted_per_token_ms": 17.145612343297977,
+    "predicted_per_second": 58.323959505061865
+  }
+}

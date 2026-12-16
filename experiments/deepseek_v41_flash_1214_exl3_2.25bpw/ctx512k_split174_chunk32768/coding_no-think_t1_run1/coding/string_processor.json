@@ -1,0 +1,50 @@
+{
+  "id": "cmpl-5a6ded2ba0964e9f879b58c2651532f8",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "eos_reason": "stop_token",
+      "stop_str": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+      "message": {
+        "role": "assistant",
+        "content": "Here's the implementation and tests:\n\n```python\nfrom typing import Optional\nfrom collections import Counter\nimport re\nimport string\n\n\nclass StringProcessor:\n    \"\"\"A collection of useful string manipulation utilities.\"\"\"\n\n    def reverse_words(self, s: str) -> str:\n        \"\"\"Reverse the order of words in `s`, collapsing whitespace.\n\n        Multiple spaces become a single space; leading/trailing spaces are removed.\n        \"\"\"\n        return \" \".join(s.split())\n\n    def count_vowels(self, s: str) -> int:\n        \"\"\"Count the number of vowels (a, e, i, o, u) in `s`, case-insensitive.\"\"\"\n        return sum(1 for ch in s if ch.lower() in \"aeiou\")\n\n    def is_palindrome(self, s: str) -> bool:\n        \"\"\"Return True if `s` is a palindrome, ignoring case, spaces, and punctuation.\"\"\"\n        cleaned = [ch.lower() for ch in s if ch.isalnum()]\n        return cleaned == cleaned[::-1]\n\n    def caesar_cipher(self, s: str, shift: int) -> str:\n        \"\"\"Apply a Caesar cipher with `shift` to letters a-z / A-Z; other chars unchanged.\n\n        Supports negative shifts.\n        \"\"\"\n        shift %= 26\n        result = []\n        for ch in s:\n            if ch.islower():\n                result.append(chr((ord(ch) - ord('a') + shift) % 26 + ord('a')))\n            elif ch.isupper():\n                result.append(chr((ord(ch) - ord('A') + shift) % 26 + ord('A')))\n            else:\n                result.append(ch)\n        return \"\".join(result)\n\n    def most_common_word(self, s: str) -> Optional[str]:\n        \"\"\"Return the most frequent word in `s` (case-insensitive).\n\n        Ties are broken by whichever word appears first.\n        Returns None if the string contains no words.\n        \"\"\"\n        words = [w.lower() for w in re.findall(r\"\\w+\", s)]\n        if not words:\n            return None\n        counts = Counter(words)\n        max_count = max(counts.values())\n        for w in words:  # preserve first-seen order for tie-breaking\n            if counts[w] == max_count:\n                return w\n        return None\n```\n\nAnd the tests:\n\n```python\nimport pytest\nfrom string_processor import StringProcessor\n\n\n@pytest.fixture\ndef sp():\n    return StringProcessor()\n\n\ndef test_reverse_words(sp):\n    assert sp.reverse_words(\"  hello   world  foo \") == \"foo world hello\"\n    assert sp.reverse_words(\"\") == \"\"\n    assert sp.reverse_words(\"   \") == \"\"\n\n\ndef test_count_vowels(sp):\n    assert sp.count_vowels(\"Hello World\") == 3\n    assert sp.count_vowels(\"AEIOUaeiou\") == 10\n    assert sp.count_vowels(\"bcdfg\") == 0\n\n\ndef test_is_palindrome(sp):\n    assert sp.is_palindrome(\"A man, a plan, a canal: Panama\") is True\n    assert sp.is_palindrome(\"No lemon, no melon!\") is True\n    assert sp.is_palindrome(\"Hello\") is False\n\n\ndef test_caesar_cipher(sp):\n    assert sp.caesar_cipher(\"Hello, World!\", 3) == \"Khoor, Zruog!\"\n    assert sp.caesar_cipher(\"Khoor\", -3) == \"Hello\"\n    assert sp.caesar_cipher(\"Hello\", 26) == \"Hello\"\n\n\ndef test_most_common_word(sp):\n    assert sp.most_common_word(\"The cat sat on the mat\") == \"the\"\n    assert sp.most_common_word(\"a b a b\") == \"a\"        # tie \u2192 first occurrence\n    assert sp.most_common_word(\"\") is None\n    assert sp.most_common_word(\"   \") is None\n```\n\n### Notes on design choices\n- **`reverse_words`** uses `str.split()` (no separator guessed) so whitespace collapsing happens automatically. If you want the very first word to remain last, `split()` handles it since we join tokens in reverse logical order \u2014 wait, actually `split()` returns tokens in *original* order; `reverse_words` should use `s.split()[::-1]`. Let me correct that:\n\n```python\ndef reverse_words(self, s: str) -> str:\n    \"\"\"Reverse the order of words in `s`, collapsing whitespace.\"\"\"\n    return \" \".join(s.split()[::-1])\n```\n\nThe test above remains valid.\n\n- **`is_palindrome`** uses `ch.isalnum()` which handles unicode letters/digits uniformly (not strictly ASCII, but sensible).\n- **`caesar_cipher`** normalizes `shift %= 26` so negative and large shifts work cleanly.\n- **`most_common_word`** uses `re.findall(r\"\\w+\", s)` for word extraction (ASCII+unicode word chars), lowercases for counting, then iterates original order to break ties by first appearance.",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "tool_call_id": null
+      },
+      "logprobs": null
+    }
+  ],
+  "created": 1797409446,
+  "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+  "object": "chat.completion",
+  "usage": {
+    "prompt_tokens": 223,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_time": 0.62,
+    "prompt_tokens_per_sec": 359.68,
+    "completion_tokens": 1077,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "completion_time": 16.1,
+    "completion_tokens_per_sec": 66.91,
+    "total_tokens": 1300,
+    "total_time": 16.72
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 223,
+    "prompt_ms": 620.0,
+    "prompt_per_token_ms": 2.780269058295964,
+    "prompt_per_second": 359.67741935483866,
+    "predicted_n": 1077,
+    "predicted_ms": 16100.000000000002,
+    "predicted_per_token_ms": 14.948932219127206,
+    "predicted_per_second": 66.89440993788818
+  }
+}
