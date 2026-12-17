@@ -36,7 +36,7 @@ The raw Engram shards repeat four `engram.*` tensors each that the quant already
 | Host RAM | about 67 GiB |
 
 Only 4 of 40 layers own a full-length cache, so a 1M window would cost another 1.6 GiB.
-A 1M configuration loaded, but nothing beyond 500K was tested.
+Deep prefills also need more working memory, so a usable 1M configuration keeps 198 experts in VRAM; see the 750K and 1M section.
 
 ## Results on the chosen configuration
 
@@ -76,6 +76,22 @@ Repeating one prompt reached 87 tok/s, which overstates normal use.
 
 The 1214 DSpark drafter, quantized to 4 bpw, had about 75% of its drafts accepted but was slower: 57 to 61 tok/s against 79 to 87 on the same repeated prompt.
 The two runs used slightly different expert splits.
+
+## 750K and 1M
+
+These runs used a 1,048,576-token FP16 cache and 32,768-token chunks, with win-ci running at 32 GiB.
+Each prompt had its own filler, so no prefix was cached.
+
+| Prompt | Experts in VRAM | Cold prefill | Rate | Needle | Follow-up first token | Decode at depth | Peak VRAM |
+|---|---:|---:|---:|---|---:|---:|---:|
+| 749,979 | 205 | 368 s | 2,036 tok/s | pass | 2.3 s | 51.8 tok/s | 97,092 MiB |
+| 1,040,000 target | 205 | out of memory after 402 s | - | - | - | - | 97,234 MiB |
+| 1,039,998 | 198 | 554 s | 1,877 tok/s | pass | 2.5 s | 45.3 tok/s | 96,034 MiB |
+
+Keeping 208 experts in VRAM did not load.
+Decode on the six fresh prompts was 53.5 tok/s with 205 experts and 52.9 with 198.
+About 18 GiB of host RAM stayed available with win-ci and the 1M server both running.
+Each depth has one completed run.
 
 ## Room for a 32 GB VM
 
