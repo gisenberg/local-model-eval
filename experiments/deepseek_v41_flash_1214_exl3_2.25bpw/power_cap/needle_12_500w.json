@@ -1,0 +1,28 @@
+{
+  "base_url": "http://127.0.0.1:8080/upstream/deepseek-v41-flash",
+  "model": "deepseek-v41-flash-1214-exl3-2.25bpw-17283547",
+  "sessions": 1,
+  "target_tokens": 128000,
+  "answer_tokens": 64,
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "depth": 0.6,
+  "phase1_wall_s": 43.635,
+  "needles": [
+    {
+      "session": 0,
+      "project": "LANTERN",
+      "expected": "915117",
+      "got": "915117",
+      "passed": true,
+      "prompt_tokens": 127986,
+      "ttft_s": 43.58,
+      "elapsed_s": 43.634,
+      "error": null
+    }
+  ],
+  "decode_at_depth": []
+}

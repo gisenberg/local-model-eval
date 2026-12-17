@@ -1,12 +1,12 @@
 # DeepSeek V4.1 Flash 1214 EXL3 on RTX PRO 6000
 
-Tested 2026-12-15 and 2026-12-16 on one RTX PRO 6000 Blackwell (97,887 MiB) with 125 GiB of host RAM.
+Tested 2026-12-15 through 2026-12-17 on one RTX PRO 6000 Blackwell (97,887 MiB) with 125 GiB of host RAM.
 
 ## Outcome
 
 The community 2.25 bpw EXL3 quant runs on one card with its routed experts split between VRAM and host RAM.
 The chosen configuration has a 524,288-token window, decodes at about 58 tok/s, and reads a cold 500K prompt in 226 seconds.
-It is the `deepseek-v41-flash` route in `opencode-config`, with reasoning off by default.
+The `deepseek-v41-flash` route in `opencode-config` first used this configuration and now uses the 1M one, with reasoning off by default.
 SWE-bench was not run.
 
 ## Pinned inputs
@@ -92,6 +92,29 @@ Keeping 208 experts in VRAM did not load.
 Decode on the six fresh prompts was 53.5 tok/s with 205 experts and 52.9 with 198.
 About 18 GiB of host RAM stayed available with win-ci and the 1M server both running.
 Each depth has one completed run.
+
+## GPU power cap
+
+Except for the runs in this section, all results here were measured with the GPU capped at 350 W.
+The host now uses the card's 600 W maximum.
+These runs used the 1M configuration with 198 experts in VRAM, and every needle passed.
+
+| Cap | Cold 128K runs | Mean | Rate | Against 350 W | Peak temperature |
+|---|---|---:|---:|---:|---:|
+| 350 W | 51.5, 51.7 s | 51.6 s | 2,480 tok/s | - | 60 C |
+| 450 W | 46.0, 47.5 s | 46.7 s | 2,740 tok/s | +10% | 67 C |
+| 500 W | 44.7, 43.6, 45.4 s | 44.5 s | 2,870 tok/s | +16% | 70 C |
+| 550 W | 42.0, 45.4, 44.9 s | 44.1 s | 2,900 tok/s | +17% | 72 C |
+| 600 W | 43.1, 41.5, 40.2, 42.4 s | 41.8 s | 3,060 tok/s | +23% | 75 C |
+
+Runs at one cap differed by up to 3.3 seconds, so 500 W and 550 W cannot be told apart.
+Decode draws about 280 W and did not improve with a higher cap; it was measured at 350, 450, and 600 W.
+
+One cold 749,980-token prompt at 600 W took 292 seconds, or 2,564 tok/s, against 368 seconds at 350 W.
+The 350 W run kept 205 experts in VRAM rather than 198, so the two differ by more than the cap.
+The GPU averaged about 480 W in the second half of the prefill and reached 80 C, still rising by about 1 C every 30 seconds.
+None of the 302 one-second samples showed thermal or power-brake slowdown.
+A 1M prefill at 600 W was not tested.
 
 ## Room for a 32 GB VM
 
